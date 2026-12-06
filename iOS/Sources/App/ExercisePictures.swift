@@ -15,6 +15,7 @@ struct ExercisePictureSection: View {
                     Text("Leg-only option shown. The opposite-arm reach in the instructions is optional.").font(.caption)
                 }
                 NavigationLink("Enlarge picture") { ExercisePicturePage(exercise: exercise, picture: picture) }
+                    .accessibilityIdentifier("enlarge-exercise-picture")
                 Text("Position reference · use the technique and comfort cues below. The illustration is not a target for your range of motion.").font(.caption2).foregroundStyle(.secondary)
             }
         }
