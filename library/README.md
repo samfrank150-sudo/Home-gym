@@ -23,6 +23,8 @@ Root required keys: `schemaVersion`, `program`, `exercises`, `workouts`. No extr
 
 All ID strings use 1–64 lowercase letters, digits, hyphens or underscores and start with a letter or digit. Array order defines exercise/block order. `suggestedDay` (1–5) describes the flexible session sequence, not consecutive weekdays or an automatic calendar assignment. `programWeek` is 1–6. Optional fields are optional only where the schema says so; text length and array limits are in the schema.
 
+Version 0.3 also bundles position pictures matched by exercise ID. Keep IDs stable for the same movement; never reuse an existing ID for a different exercise. These local pictures are app resources, not image bytes inside a JSON export. New exercises without a bundled picture can use the optional external demonstration link.
+
 ## Timing rules
 
 Upper/lower workouts have 2 × 900-second blocks and `strengthDurationSeconds: 1800`. Full body has 4 blocks and 3600 seconds. Supplemental core has 1 block and 900 seconds. Strength duration excludes the separate warm-up. The bundled warm-up lasts 240 seconds, then automatically advances into strength block 1. There are no individual exercise timers. Repeat each block circuit at a controlled pace with rest as needed. The warm-up exercises are gentle suggestions to repeat across the warm-up, not sequential countdowns.
