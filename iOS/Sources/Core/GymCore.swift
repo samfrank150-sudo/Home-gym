@@ -70,8 +70,16 @@ public struct Session: Codable, Identifiable {
 }
 public struct BoardClock {
     public var elapsed: Double = 0
+    public private(set) var started = false
+    public private(set) var running = false
     public let blockSeconds: Double = 900
     public init() {}
+    public mutating func start() { started = true; running = true }
+    public mutating func pause() { running = false }
+    public mutating func add(seconds: Double, activity: Activity, sessionRunning: Bool) {
+        guard running, sessionRunning, activity == .strength else { return }
+        elapsed += max(0, seconds)
+    }
     public func index(count: Int) -> Int { min(max(0, count - 1), Int(elapsed / blockSeconds)) }
     public func complete(count: Int) -> Bool { elapsed >= Double(count) * blockSeconds }
     public func remaining(count: Int) -> Double { complete(count: count) ? 0 : blockSeconds - elapsed.truncatingRemainder(dividingBy: blockSeconds) }

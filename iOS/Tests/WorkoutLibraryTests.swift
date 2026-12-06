@@ -70,4 +70,47 @@ final class WorkoutLibraryTests: XCTestCase {
         XCTAssertNil(old.workoutId); XCTAssertNil(old.programId)
         XCTAssertEqual(old.workout, "Legacy")
     }
+    func testBikeFirstAndExplicitStrengthStartHaveIndependentClocks() throws {
+        let workout = try WorkoutLibrary.decode(data()).workouts[0]
+        var board = BoardClock()
+        var session = Session(workout: workout.name, zones: Zones(), weightKG: 75)
+        let start = Date(timeIntervalSince1970: 0)
+        func add(_ seconds: Double, _ activity: Activity) {
+            let from = start.addingTimeInterval(session.elapsed)
+            session.add(from: from, to: from.addingTimeInterval(seconds), activity: activity, bpm: nil, sampleAt: nil)
+            board.add(seconds: seconds, activity: activity, sessionRunning: true)
+        }
+        // A bike warm-up longer than a strength block must not advance the board.
+        add(1200, .bike)
+        XCTAssertEqual(session.elapsed, 1200)
+        XCTAssertEqual(session.activitySeconds["Bike"], 1200)
+        XCTAssertEqual(board.elapsed, 0)
+        XCTAssertEqual(board.remaining(workout), 240)
+        XCTAssertFalse(board.started)
+        // Selecting Strength alone still does not start the board.
+        add(10, .strength)
+        XCTAssertEqual(board.elapsed, 0)
+        board.start()
+        add(240, .strength)
+        XCTAssertEqual(board.stage(workout), 0)
+        XCTAssertEqual(board.remaining(workout), 900)
+        add(900, .strength)
+        XCTAssertEqual(board.stage(workout), 1)
+        // Pausing strength leaves the session collecting activity time.
+        board.pause()
+        let elapsed = board.elapsed
+        add(120, .strength)
+        XCTAssertEqual(board.elapsed, elapsed)
+        XCTAssertEqual(session.elapsed, 2470)
+        // Cardio cannot advance even an armed board; resume retains its position.
+        board.start()
+        add(300, .run)
+        XCTAssertEqual(board.elapsed, elapsed)
+        board.add(seconds: 100, activity: .strength, sessionRunning: false)
+        XCTAssertEqual(board.elapsed, elapsed)
+        add(15, .strength)
+        XCTAssertEqual(board.remaining(workout), 885)
+        XCTAssertEqual(session.activitySeconds["Run"], 300)
+        XCTAssertEqual(session.elapsed, 2785)
+    }
 }

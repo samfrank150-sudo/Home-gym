@@ -103,19 +103,30 @@ final class GymModel: ObservableObject {
     func background() {
         guard running else { return }; pause(); notice = "Paused when the app left the screen. Resume to continue. Keep Home Gym visible while mirroring."
     }
-    func switchActivity(_ next: Activity) { tick(); activity = next }
+    func switchActivity(_ next: Activity) {
+        tick(); activity = next
+        if next != .strength { board.pause() }
+    }
+    func startPauseStrength() {
+        guard running, !board.complete(workout) else { return }
+        tick()
+        if board.running { board.pause() }
+        else { activity = .strength; board.start() }
+    }
     func tick() {
         guard running, let from = last else { return }
         let now = Date(); last = now
         session?.add(from: from, to: now, activity: activity, bpm: hr.bpm, sampleAt: hr.sampleAt)
         let old = board.stage(workout)
-        board.elapsed += max(0, now.timeIntervalSince(from))
+        board.add(seconds: now.timeIntervalSince(from), activity: activity, sessionRunning: running)
         if board.stage(workout) != old { chime() }
+        if board.complete(workout) { board.pause() }
         saveElapsed += max(0, now.timeIntervalSince(from)); if saveElapsed >= 5 { checkpoint(); saveElapsed = 0 }
     }
     func skipBlock() {
-        guard session != nil, !board.complete(workout) else { return }
+        guard running, board.running, activity == .strength, !board.complete(workout) else { return }
         tick(); board.advance(workout); chime()
+        if board.complete(workout) { board.pause() }
     }
     func finish() {
         pause(); guard let value = session else { return }

@@ -79,7 +79,18 @@ struct GymView: View {
                 Text(gym.board.complete(gym.workout) ? "Board complete!" : gym.board.isWarmUp(gym.workout) ? "Warm-up" : gym.workout.blocks[gym.board.index(gym.workout)].title)
                     .font(.custom("ChalkboardSE-Bold", size: 28)).minimumScaleFactor(0.6)
                 Spacer()
-                Text(clock(gym.board.remaining(gym.workout))).font(.system(size: 34, weight: .semibold, design: .monospaced)).minimumScaleFactor(0.6)
+                Text(clock(gym.board.remaining(gym.workout))).font(.system(size: 34, weight: .semibold, design: .monospaced)).minimumScaleFactor(0.6).accessibilityIdentifier("strength-countdown")
+            }
+            HStack(spacing: 8) {
+                Text(gym.board.complete(gym.workout) ? "Strength complete" : !gym.board.started ? "Strength not started" : gym.board.running && gym.running ? "Strength running" : "Strength paused")
+                    .font(.caption).accessibilityIdentifier("strength-status")
+                Spacer(minLength: 0)
+                Button(gym.board.running ? "Pause strength" : gym.board.started ? "Resume strength" : "Start strength") { gym.startPauseStrength() }
+                    .buttonStyle(.bordered).font(.caption.bold())
+                    .disabled(!gym.running || gym.board.complete(gym.workout))
+                Button("Next block") { gym.skipBlock() }
+                    .buttonStyle(.bordered).font(.caption)
+                    .disabled(!gym.running || !gym.board.running || gym.board.complete(gym.workout))
             }
             ScrollView {
                 VStack(alignment: .leading, spacing: 10) {
@@ -129,7 +140,7 @@ struct GymView: View {
             } label: { Label(gym.activity.rawValue, systemImage: "figure.run") }
             Spacer(minLength: 0)
             Button { gym.startPause() } label: {
-                Label(gym.running ? "Pause" : gym.session == nil ? "Start session" : "Resume",
+                Label(gym.running ? "Pause session" : gym.session == nil ? "Start session" : "Resume session",
                       systemImage: gym.running ? "pause.fill" : "play.fill")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Color.white)
@@ -137,7 +148,6 @@ struct GymView: View {
                     .frame(minHeight: 44)
                     .background(Color.black, in: RoundedRectangle(cornerRadius: 10))
             }.buttonStyle(.plain)
-            Button("Next block") { gym.skipBlock() }.disabled(gym.session == nil || gym.board.complete(gym.workout))
             Button("Finish") { confirmFinish = true }.disabled(gym.session == nil)
         }.font(.subheadline).buttonStyle(.bordered).controlSize(.regular)
     }
