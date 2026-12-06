@@ -124,7 +124,6 @@ struct GymView: View {
                 .font(.system(size: 9)).lineLimit(1).minimumScaleFactor(0.7)
         }.padding(10).frame(maxWidth: .infinity, maxHeight: .infinity)
             .overlay(RoundedRectangle(cornerRadius: 4).stroke(.black, lineWidth: 2))
-            .accessibilityIdentifier("landscape-workout-board")
     }
     private var landscapeDashboard: some View {
         VStack(spacing: 6) {
