@@ -2,7 +2,7 @@
 
 ## Native iPhone prototype
 
-Version 0.2 adds a bundled six-week strength program: 36 workouts, 32 reusable exercise records, week/category selection, tappable instructions, a separate warm-up stage, validated JSON import/export and previous-library restore. See [the exact JSON schema and library guide](library/README.md). New workout data can be imported through Files without rebuilding the app.
+Version 0.2 adds a bundled six-week strength program: 36 workouts, 32 reusable exercise records, week/category selection, tappable instructions, a separate warm-up stage, validated JSON import/export and previous-library restore. See [the exact JSON schema and library guide](library/README.md) and [version 0.2 build/test results and package](LIBRARY-UPDATE.md). New workout data can be imported through Files without rebuilding the app.
 
 The native SwiftUI app is in [`iOS/`](iOS/). It uses Apple's Core Bluetooth directly for standard chest straps (180D / 2A37). The original web app below is preserved; installing the website does **not** install the native Bluetooth app.
 

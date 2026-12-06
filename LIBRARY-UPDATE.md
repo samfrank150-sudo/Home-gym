@@ -25,6 +25,8 @@ The schema and both JSON files passed Draft 2020-12 validation locally. Eleven S
 
 The updated physical-device package is available from [the Mac packaging run](https://github.com/samfrank150-sudo/Home-gym/actions/runs/47675577076/artifacts/15998727843). It still requires signing through Sideloadly. Package availability does not establish installation of version 0.2.
 
-The simulator session/instructions/history flow is checked in [this workflow run](https://github.com/samfrank150-sudo/Home-gym/actions/runs/47675577307); consult its final status. Actual use of the new library on the user's iPhone has not yet been verified. Earlier app installation, live BLE heart rate and landscape TV mirroring were reported working by the user before this update.
+The [final simulator check passed](https://github.com/samfrank150-sudo/Home-gym/actions/runs/47676584015) on commit `2b60ae6c58be2401f76ef54b494c91b08b1c86a7`: 11 core tests plus the native UI flow for opening/scanning exercise instructions, starting a session, changing activity, skipping warm-up into strength block 1, advancing to block 2, pausing, saving, and preparing CSV sharing. The native app and bundled library are identical to the device-package source; only test/documentation/workflow files changed afterward. An earlier UI check relied on a section heading outside the initial viewport; the final check scrolls to and verifies the actual technique text.
+
+Actual use of the new library on the user's iPhone has not yet been verified. Earlier app installation, live BLE heart rate and landscape TV mirroring were reported working by the user before this update. The final test result does not constitute a new real Bluetooth or AirPlay test.
 
 The specific six-week plan is original, using broad movement, stability and recovery principles from the sources linked in the format guide. It is not a diagnosis, a rehabilitation treatment plan, or a program authored or endorsed by those coaches.
