@@ -2,6 +2,8 @@
 
 ## Native iPhone prototype
 
+Version 0.4.1 gives landscape its own compact TV layout: all four exercise rows fit together without scrolling, with names, reps and resistance visible. Heart rate and session metrics sit in a narrower sidebar; separate strength/session controls share the bottom bar. Exercise pictures and full technique cues remain one tap away. Timer separation from version 0.4 is included. See [landscape layout notes](LANDSCAPE-UPDATE.md).
+
 Version 0.4 separates the strength board controls from continuous session tracking. Start the session for Bike/Run/Strength, then explicitly Start strength when ready. Pause strength keeps the session running; switching to Bike/Run pauses strength and requires an explicit resume. See [timer fix notes](TIMER-UPDATE.md).
 
 Version 0.3 adds offline position pictures for every exercise, with enlarged viewing, pinch zoom and pan. See [picture update notes and provenance](PICTURE-UPDATE.md).
