@@ -6,6 +6,8 @@ The native SwiftUI app is in [`iOS/`](iOS/). It uses Apple's Core Bluetooth dire
 
 Read [installation options, costs and blockers](iOS/INSTALLATION.md) before paying for anything. Read [validation and device checklist](iOS/VALIDATION.md) for what is and is not verified.
 
+See [verified build/test results and the unsigned device package](TEST-RESULTS.md). The device package requires personal signing; it is not an already-installed app.
+
 On a Mac with Xcode and XcodeGen: `cd iOS && xcodegen generate`, then open `HomeGym.xcodeproj`, select your signing team and an iPhone, and Run. Core tests: `cd iOS && swift test`. The GitHub workflow compiles an **unsigned simulator app**, not an iPhone installer.
 
 Native features: whiteboard with black Chalkboard SE lettering; three sample routines with three 15-minute blocks each; independent continuous session tracking across strength/run/bike; pause/resume; transition chime; adjustable zones/max HR; default zones 95–114 gray, 115–133 blue, 134–158 green, 159–173 orange, 174+ red, max 189; one Zone Point per accumulated minute at 159+; activity MET calorie estimates; local summary/history and Share CSV. The library remains intentionally small pending your workout instructions.
