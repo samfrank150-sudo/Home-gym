@@ -120,7 +120,7 @@ struct GymView: View {
                     }
                 }
             }
-            Text("L: 4+ reps left · M: 2–3 · H: 1–2 · BW: bodyweight · tap for pictures & cues")
+            Text("L: 4+ reps left Â· M: 2â€“3 Â· H: 1â€“2 Â· BW: bodyweight Â· tap for pictures & cues")
                 .font(.system(size: 9)).lineLimit(1).minimumScaleFactor(0.7)
         }.padding(10).frame(maxWidth: .infinity, maxHeight: .infinity)
             .overlay(RoundedRectangle(cornerRadius: 4).stroke(.black, lineWidth: 2))
