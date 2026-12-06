@@ -1,7 +1,7 @@
 name: Unsigned iPhone package for personal signing
 on:
   push:
-    paths: ['iOS/Sources/**', 'iOS/project.yml', '.github/workflows/iphone-package.yml']
+    paths: ['iOS/Sources/**', 'iOS/Resources/**', 'iOS/project.yml', '.github/workflows/iphone-package.yml']
   workflow_dispatch:
 permissions:
   contents: read
