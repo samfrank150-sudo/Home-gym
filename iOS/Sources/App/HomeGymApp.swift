@@ -1,4 +1,5 @@
 import SwiftUI
+import UniformTypeIdentifiers
 
 @main struct HomeGymApp: App {
     @StateObject private var gym = GymModel()
@@ -19,7 +20,8 @@ struct GymView: View {
     @ObservedObject var gym: GymModel
     @State private var sheet: Panel?
     @State private var confirmFinish = false
-    enum Panel: String, Identifiable { case strap, settings, history, airplay; var id: String { rawValue } }
+    @State private var exerciseItem: ExerciseSelection?
+    enum Panel: String, Identifiable { case strap, settings, history, airplay, library; var id: String { rawValue } }
     var body: some View {
         GeometryReader { geo in
             let wide = geo.size.width > geo.size.height
@@ -28,6 +30,7 @@ struct GymView: View {
                     Text("HOME GYM").font(.system(.headline, design: .rounded)).tracking(3)
                     Spacer()
                     Button { sheet = .strap } label: { Label("Chest strap", systemImage: "heart") }
+                    Button { sheet = .library } label: { Image(systemName: "books.vertical") }.accessibilityLabel("Workout library")
                     Button { sheet = .airplay } label: { Image(systemName: "airplayvideo") }.accessibilityLabel("TV mirroring help")
                     Button { sheet = .history } label: { Image(systemName: "clock.arrow.circlepath") }.accessibilityLabel("History")
                     Button { sheet = .settings } label: { Image(systemName: "gearshape") }.accessibilityLabel("Settings")
@@ -48,9 +51,16 @@ struct GymView: View {
                     case .settings: SettingsView(gym: gym)
                     case .history: HistoryView(gym: gym)
                     case .airplay: AirPlayHelp()
+                    case .library: LibraryView(gym: gym)
                     }
                 }.toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { sheet = nil } } }
             }.preferredColorScheme(.light)
+        }
+        .sheet(item: $exerciseItem) { selection in
+            NavigationStack {
+                ExerciseDetail(library: gym.library, item: selection.item)
+                    .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { exerciseItem = nil } } }
+            }
         }
         .confirmationDialog("Finish and save this session?", isPresented: $confirmFinish, titleVisibility: .visible) {
             Button("Finish & save") { gym.finish() }
@@ -59,29 +69,36 @@ struct GymView: View {
     private var whiteboard: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Menu {
-                    ForEach(Workout.samples) { w in Button(w.name) { gym.choose(w) } }
-                } label: { Label(gym.workout.name, systemImage: "chevron.down") }
+                Button { sheet = .library } label: { Label(gym.workout.name, systemImage: "chevron.down") }
                 .disabled(gym.session != nil)
                 Spacer()
-                Text("\(min(gym.workout.blocks.count, gym.board.index(count: gym.workout.blocks.count) + 1)) / \(gym.workout.blocks.count) · 15 MIN").font(.caption.bold())
+                Text(gym.board.isWarmUp(gym.workout) ? "WARM-UP · \(gym.workout.warmUp.durationSeconds / 60) MIN" : "\(gym.board.index(gym.workout) + 1) / \(gym.workout.blocks.count) · 15 MIN").font(.caption.bold())
             }
             Divider().overlay(.black)
             HStack(alignment: .firstTextBaseline) {
-                Text(gym.board.complete(count: gym.workout.blocks.count) ? "Board complete!" : gym.workout.blocks[gym.board.index(count: gym.workout.blocks.count)].title)
+                Text(gym.board.complete(gym.workout) ? "Board complete!" : gym.board.isWarmUp(gym.workout) ? "Warm-up" : gym.workout.blocks[gym.board.index(gym.workout)].title)
                     .font(.custom("ChalkboardSE-Bold", size: 28)).minimumScaleFactor(0.6)
                 Spacer()
-                Text(clock(gym.board.remaining(count: gym.workout.blocks.count))).font(.system(size: 34, weight: .semibold, design: .monospaced)).minimumScaleFactor(0.6)
+                Text(clock(gym.board.remaining(gym.workout))).font(.system(size: 34, weight: .semibold, design: .monospaced)).minimumScaleFactor(0.6)
             }
             ScrollView {
                 VStack(alignment: .leading, spacing: 10) {
-                    if gym.board.complete(count: gym.workout.blocks.count) {
+                    if gym.board.complete(gym.workout) {
                         Text("Keep moving, or finish when you're ready. Your session is still tracking.")
                     } else {
-                        ForEach(gym.workout.blocks[gym.board.index(count: gym.workout.blocks.count)].lines, id: \.self) { line in Text(line).frame(maxWidth: .infinity, alignment: .leading) }
+                        ForEach(Array(gym.boardItems.enumerated()), id: \.offset) { _, item in
+                            Button { exerciseItem = ExerciseSelection(item: item) } label: {
+                                HStack(alignment: .firstTextBaseline, spacing: 10) {
+                                    Text(gym.library.exercise(item.exerciseId)?.name ?? item.exerciseId).frame(maxWidth: .infinity, alignment: .leading)
+                                    Text(item.prescription.label).font(.custom("ChalkboardSE-Regular", size: 21))
+                                    Text(item.resistance.rawValue).font(.custom("ChalkboardSE-Bold", size: 21)).frame(width: 36)
+                                }.foregroundStyle(.black).contentShape(Rectangle())
+                            }.buttonStyle(.plain)
+                        }
                     }
                 }.font(.custom("ChalkboardSE-Regular", size: 25)).padding(.vertical, 4)
             }
+            Text("L: 4+ reps left · M: 2–3 · H: 1–2 · BW: bodyweight").font(.caption2)
             Text(gym.notice).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
         }.padding(16).frame(maxWidth: .infinity, minHeight: 220, maxHeight: .infinity, alignment: .topLeading)
             .overlay(RoundedRectangle(cornerRadius: 4).stroke(.black, lineWidth: 2))
@@ -120,7 +137,7 @@ struct GymView: View {
                     .frame(minHeight: 44)
                     .background(Color.black, in: RoundedRectangle(cornerRadius: 10))
             }.buttonStyle(.plain)
-            Button("Next block") { gym.skipBlock() }.disabled(gym.session == nil || gym.board.complete(count: gym.workout.blocks.count))
+            Button("Next block") { gym.skipBlock() }.disabled(gym.session == nil || gym.board.complete(gym.workout))
             Button("Finish") { confirmFinish = true }.disabled(gym.session == nil)
         }.font(.subheadline).buttonStyle(.bordered).controlSize(.regular)
     }

@@ -4,7 +4,8 @@ import UIKit
 import AVFoundation
 
 final class GymModel: ObservableObject {
-    @Published var workout = Workout.samples[0]
+    @Published var library: WorkoutLibrary
+    @Published var workout: LibraryWorkout
     @Published var activity = Activity.strength
     @Published var board = BoardClock()
     @Published var session: Session?
@@ -12,7 +13,7 @@ final class GymModel: ObservableObject {
     @Published var history: [Session] = []
     @Published var zones = Zones()
     @Published var weightKG = 75.0
-    @Published var notice = "Sample workouts · choose a comfortable load and rest as needed."
+    @Published var notice = "Repeat the circuit with good technique. Rest as needed; tap an exercise for instructions."
     @Published var chimeEnabled = true
     let hr = HeartRateMonitor()
     private var last: Date?
@@ -23,10 +24,16 @@ final class GymModel: ObservableObject {
     private let directory: URL
     private var historyURL: URL { directory.appendingPathComponent("history.json") }
     private var recoveryURL: URL { directory.appendingPathComponent("in-progress.json") }
+    private var libraryURL: URL { directory.appendingPathComponent("library.json") }
     var liveBPM: Int? {
         guard let at = hr.sampleAt, Date().timeIntervalSince(at) <= 5 else { return nil }; return hr.bpm
     }
     init() {
+        do {
+            guard let url = Bundle.main.url(forResource: "foundation-six-weeks", withExtension: "json") else { throw LibraryError.invalid("Bundled strength library is missing.") }
+            let initial = try WorkoutLibrary.decode(Data(contentsOf: url))
+            library = initial; workout = initial.workouts[0]
+        } catch { fatalError("Invalid bundled workout library: \(error)") }
         directory = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("HomeGym")
         do {
             try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
@@ -39,15 +46,49 @@ final class GymModel: ObservableObject {
                 notice = "Recovered an interrupted session in History. Time after the last checkpoint was not counted."
             }
         } catch { notice = "History could not be loaded: \(error.localizedDescription). Existing files were kept." }
+        if FileManager.default.fileExists(atPath: libraryURL.path) {
+            do { let saved = try WorkoutLibrary.decode(Data(contentsOf: libraryURL)); library = saved; workout = saved.workouts[0] }
+            catch { notice = "Saved library could not be read. Showing the bundled library; saved file was kept. \(error.localizedDescription)" }
+        }
         if let d = defaults.data(forKey: "zones"), let z = try? JSONDecoder().decode(Zones.self, from: d), z.valid { zones = z }
         let w = defaults.double(forKey: "weightKG"); if (20...300).contains(w) { weightKG = w }
         hr.onChange = { [weak self] in self?.tick() }
         timer = Timer.publish(every: 0.25, on: .main, in: .common).autoconnect().sink { [weak self] _ in self?.tick() }
     }
-    func choose(_ w: Workout) { guard session == nil else { return }; workout = w; board = BoardClock() }
+    func choose(_ w: LibraryWorkout) { guard session == nil else { return }; workout = w; board = BoardClock() }
+    var boardItems: [ExerciseItem] { board.isWarmUp(workout) ? workout.warmUp.exercises : workout.blocks[board.index(workout)].exercises }
+    func readLibrary(at url: URL) throws -> WorkoutLibrary {
+        let access = url.startAccessingSecurityScopedResource(); defer { if access { url.stopAccessingSecurityScopedResource() } }
+        let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0
+        guard size <= 2_000_000 else { throw LibraryError.invalid("Library must be smaller than 2 MB.") }
+        return try WorkoutLibrary.decode(Data(contentsOf: url))
+    }
+    func installLibrary(_ value: WorkoutLibrary) throws {
+        guard session == nil else { throw LibraryError.invalid("Finish your current session before replacing the library.") }
+        try value.validate()
+        let encoder = JSONEncoder(); encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+        try encoder.encode(library).write(to: directory.appendingPathComponent("library.previous.json"), options: .atomic)
+        try encoder.encode(value).write(to: libraryURL, options: .atomic)
+        library = value; workout = value.workouts[0]; board = BoardClock()
+        notice = "Imported \(value.workouts.count) workouts. Previous library saved locally; history is unchanged."
+    }
+    func libraryExport() throws -> URL {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("home-gym-library.json")
+        let encoder = JSONEncoder(); encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+        try encoder.encode(library).write(to: url, options: .atomic); return url
+    }
+    func restorePreviousLibrary() throws {
+        guard session == nil else { throw LibraryError.invalid("Finish your current session first.") }
+        let previous = try WorkoutLibrary.decode(Data(contentsOf: directory.appendingPathComponent("library.previous.json")))
+        try installLibrary(previous)
+    }
     func startPause() {
         if running { pause(); return }
-        if session == nil { session = Session(workout: workout.name, zones: zones, weightKG: weightKG); board = BoardClock() }
+        if session == nil {
+            session = Session(workout: workout.name, zones: zones, weightKG: weightKG)
+            session?.workoutId = workout.id; session?.programId = library.program.id; session?.programWeek = workout.programWeek
+            board = BoardClock()
+        }
         running = true; last = Date(); UIApplication.shared.isIdleTimerDisabled = true
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [.mixWithOthers])
         try? AVAudioSession.sharedInstance().setActive(true)
@@ -62,14 +103,14 @@ final class GymModel: ObservableObject {
         guard running, let from = last else { return }
         let now = Date(); last = now
         session?.add(from: from, to: now, activity: activity, bpm: hr.bpm, sampleAt: hr.sampleAt)
-        let old = Int(board.elapsed / 900); let wasComplete = board.complete(count: workout.blocks.count)
+        let old = board.stage(workout)
         board.elapsed += max(0, now.timeIntervalSince(from))
-        if !wasComplete && (Int(board.elapsed / 900) != old) { chime() }
+        if board.stage(workout) != old { chime() }
         saveElapsed += max(0, now.timeIntervalSince(from)); if saveElapsed >= 5 { checkpoint(); saveElapsed = 0 }
     }
     func skipBlock() {
-        guard session != nil, !board.complete(count: workout.blocks.count) else { return }
-        tick(); board.elapsed = Double(Int(board.elapsed / 900) + 1) * 900; chime()
+        guard session != nil, !board.complete(workout) else { return }
+        tick(); board.advance(workout); chime()
     }
     func finish() {
         pause(); guard let value = session else { return }

@@ -1,0 +1,505 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "program": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "weeks": {
+          "type": "integer",
+          "const": 6
+        },
+        "isExample": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "weeks",
+        "isExample",
+        "notes"
+      ]
+    },
+    "exercises": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/exercise"
+      },
+      "minItems": 1,
+      "maxItems": 250
+    },
+    "workouts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/workout"
+      },
+      "minItems": 1,
+      "maxItems": 120
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "program",
+    "exercises",
+    "workouts"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Home Gym Workout Library v1",
+  "$defs": {
+    "prescription": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "quantity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "reps",
+            "seconds",
+            "steps"
+          ]
+        },
+        "perSide": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "quantity",
+        "unit",
+        "perSide"
+      ]
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "exerciseId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+        },
+        "prescription": {
+          "$ref": "#/$defs/prescription"
+        },
+        "resistance": {
+          "type": "string",
+          "enum": [
+            "L",
+            "M",
+            "H",
+            "BW"
+          ]
+        },
+        "modification": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "exerciseId",
+        "prescription",
+        "resistance"
+      ]
+    },
+    "demonstration": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "image",
+            "video"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 2048,
+          "pattern": "^https://[^/\\s]+(?:/[^\\s]*)?$",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "type",
+        "url"
+      ]
+    },
+    "exercise": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "equipment": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "dumbbells",
+              "bench",
+              "resistance_band",
+              "trx",
+              "heavy_bag",
+              "bodyweight"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 6,
+          "uniqueItems": true
+        },
+        "primaryMuscles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60,
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "maxItems": 8
+        },
+        "movement": {
+          "type": "string",
+          "enum": [
+            "squat",
+            "hinge",
+            "push",
+            "pull",
+            "carry",
+            "lunge",
+            "core",
+            "balance",
+            "mobility",
+            "boxing"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "pattern": "\\S"
+        },
+        "instructions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400,
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "maxItems": 12
+        },
+        "formCues": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "maxItems": 8
+        },
+        "safety": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400,
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "maxItems": 8
+        },
+        "alternativeIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+          },
+          "minItems": 0,
+          "maxItems": 4,
+          "uniqueItems": true
+        },
+        "demonstration": {
+          "$ref": "#/$defs/demonstration"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "equipment",
+        "primaryMuscles",
+        "movement",
+        "description",
+        "instructions",
+        "formCues",
+        "safety",
+        "alternativeIds"
+      ]
+    },
+    "warmUp": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "durationSeconds": {
+          "type": "integer",
+          "minimum": 180,
+          "maximum": 300
+        },
+        "exercises": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/item"
+          },
+          "minItems": 1,
+          "maxItems": 8
+        }
+      },
+      "required": [
+        "durationSeconds",
+        "exercises"
+      ]
+    },
+    "block": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "durationSeconds": {
+          "const": 900,
+          "type": "integer"
+        },
+        "exercises": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/item"
+          },
+          "minItems": 1,
+          "maxItems": 8
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "durationSeconds",
+        "exercises"
+      ]
+    },
+    "workout": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "upper_body",
+            "lower_body",
+            "full_body",
+            "supplemental_core"
+          ]
+        },
+        "programWeek": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6
+        },
+        "suggestedDay": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "isOptional": {
+          "type": "boolean"
+        },
+        "strengthDurationSeconds": {
+          "type": "integer",
+          "enum": [
+            900,
+            1800,
+            3600
+          ]
+        },
+        "warmUp": {
+          "$ref": "#/$defs/warmUp"
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          },
+          "minItems": 1,
+          "maxItems": 4
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "category",
+        "programWeek",
+        "suggestedDay",
+        "isOptional",
+        "strengthDurationSeconds",
+        "warmUp",
+        "blocks",
+        "notes"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "category": {
+                "const": "upper_body"
+              }
+            },
+            "required": [
+              "category"
+            ]
+          },
+          "then": {
+            "properties": {
+              "blocks": {
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "strengthDurationSeconds": {
+                "const": 1800
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "category": {
+                "const": "lower_body"
+              }
+            },
+            "required": [
+              "category"
+            ]
+          },
+          "then": {
+            "properties": {
+              "blocks": {
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "strengthDurationSeconds": {
+                "const": 1800
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "category": {
+                "const": "full_body"
+              }
+            },
+            "required": [
+              "category"
+            ]
+          },
+          "then": {
+            "properties": {
+              "blocks": {
+                "minItems": 4,
+                "maxItems": 4
+              },
+              "strengthDurationSeconds": {
+                "const": 3600
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "category": {
+                "const": "supplemental_core"
+              }
+            },
+            "required": [
+              "category"
+            ]
+          },
+          "then": {
+            "properties": {
+              "blocks": {
+                "minItems": 1,
+                "maxItems": 1
+              },
+              "strengthDurationSeconds": {
+                "const": 900
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "description": "Strength library only. See README for cross-record checks, timing semantics, progression and complete six-week coverage rules."
+}

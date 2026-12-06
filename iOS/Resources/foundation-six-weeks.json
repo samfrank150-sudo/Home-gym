@@ -1,0 +1,6186 @@
+{
+  "schemaVersion": 1,
+  "program": {
+    "id": "foundation-six-weeks-v1",
+    "name": "Six-week strength foundation",
+    "weeks": 6,
+    "isExample": false,
+    "notes": "Four primary strength sessions each week, plus an optional lighter lower/stability day and a separate optional 15-minute core workout. Suggested days describe order, not consecutive calendar days: spread primary sessions across the week with recovery days and avoid back-to-back demanding work for the same muscles. Keep cardio scheduling flexible; no run/bike workouts are prescribed. Every strength workout has a separate four-minute warm-up; the displayed 30/60/15-minute duration excludes it. Warm-up movements are suggestions to repeat gently across the warm-up, without individual countdowns. L = 4+ reps in reserve; M = 2–3; H = 1–2; BW = bodyweight. Never train to failure. Add the smallest available load increment only when all prescribed reps are controlled, pain-free, and leave the intended reserve; otherwise repeat or reduce the load. H is an option in weeks 5–6, not a requirement. The program uses foundational movement, running-related stability and recovery principles; it is not authored or endorsed by Dan John, Jay Dicharry or Joe Friel. It is general training, not a diagnosis or treatment plan. Do not push through shoulder or knee pain; use the specified modification or stop that exercise. Persistent or worsening symptoms warrant assessment by a qualified clinician."
+  },
+  "exercises": [
+    {
+      "id": "march",
+      "name": "Easy march",
+      "equipment": [
+        "bodyweight"
+      ],
+      "primaryMuscles": [
+        "Hip flexors",
+        "Calves"
+      ],
+      "movement": "mobility",
+      "description": "A gentle standing warm-up.",
+      "instructions": [
+        "Stand tall near a stable support.",
+        "March slowly, alternating legs.",
+        "Let your arms move comfortably."
+      ],
+      "formCues": [
+        "Easy pace; relaxed breathing."
+      ],
+      "safety": [
+        "Stop or switch to a pain-free alternative if symptoms appear; do not force the range."
+      ],
+      "alternativeIds": []
+    },
+    {
+      "id": "shoulder_roll",
+      "name": "Gentle shoulder rolls",
+      "equipment": [
+        "bodyweight"
+      ],
+      "primaryMuscles": [
+        "Upper back"
+      ],
+      "movement": "mobility",
+      "description": "Small comfortable shoulder circles.",
+      "instructions": [
+        "Stand comfortably.",
+        "Roll shoulders slowly back and down.",
+        "Use small circles without lifting the arms out to the sides."
+      ],
+      "formCues": [
+        "Keep your neck relaxed."
+      ],
+      "safety": [
+        "Skip if rolling causes shoulder pain."
+      ],
+      "alternativeIds": []
+    },
+    {
+      "id": "hinge_drill",
+      "name": "Unloaded hip hinge",
+      "equipment": [
+        "bodyweight"
+      ],
+      "primaryMuscles": [
+        "Glutes",
+        "Hamstrings"
+      ],
+      "movement": "mobility",
+      "description": "Practice the hinge before lifting.",
+      "instructions": [
+        "Stand with feet hip-width apart and knees soft.",
+        "Send hips back while keeping your spine comfortably neutral.",
+        "Stand tall by driving through your feet."
+      ],
+      "formCues": [
+        "Move at the hips, not by rounding the back."
+      ],
+      "safety": [
+        "Stop or switch to a pain-free alternative if symptoms appear; do not force the range."
+      ],
+      "alternativeIds": [
+        "glute_bridge"
+      ]
+    },
+    {
+      "id": "ankle_rock",
+      "name": "Supported ankle rocks",
+      "equipment": [
+        "bodyweight"
+      ],
+      "primaryMuscles": [
+        "Calves",
+        "Ankles"
+      ],
+      "movement": "mobility",
+      "description": "Gentle ankle motion with support.",
+      "instructions": [
+        "Hold a stable support.",
+        "With one foot forward, guide that knee gently over the toes while the heel stays down.",
+        "Return and repeat, then change sides."
+      ],
+      "formCues": [
+        "Keep the foot flat."
+      ],
+      "safety": [
+        "Use a comfortable range without knee pain."
+      ],
+      "alternativeIds": []
+    },
+    {
+      "id": "hip_march",
+      "name": "Supported hip-flexor march",
+      "equipment": [
+        "bodyweight"
+      ],
+      "primaryMuscles": [
+        "Hip flexors",
+        "Abdominals"
+      ],
+      "movement": "balance",
+      "description": "A controlled knee lift for hip strength and balance.",
+      "instructions": [
+        "Hold a stable support lightly.",
+        "Lift one knee toward hip height, only as high as comfortable.",
+        "Pause briefly, lower slowly and switch sides."
+      ],
+      "formCues": [
+        "Stay upright; avoid leaning back."
+      ],
+      "safety": [
+        "Stop or switch to a pain-free alternative if symptoms appear; do not force the range."
+      ],
+      "alternativeIds": [
+        "march"
+      ]
+    },
+    {
+      "id": "floor_press",
+      "name": "DB neutral-grip floor press",
+      "equipment": [
+        "dumbbells"
+      ],
+      "primaryMuscles": [
+        "Chest",
+        "Triceps"
+      ],
+      "movement": "push",
+      "description": "A neutral-grip press with floor-limited depth.",
+      "instructions": [
+        "Lie on your back with knees bent and dumbbells held with palms facing.",
+        "Keep elbows about 30–45 degrees from the torso and lower until upper arms gently meet the floor.",
+        "Press up smoothly without shrugging."
+      ],
+      "formCues": [
+        "Wrists stacked; controlled descent."
+      ],
+      "safety": [
+        "Use a manageable load and a safe way to get into position.",
+        "Stop or switch to a pain-free alternative if symptoms appear; do not force the range."
+      ],
+      "alternativeIds": [
+        "wall_pushup"
+      ]
+    },
+    {
+      "id": "incline_press",
+      "name": "DB low-incline neutral-grip press",
+      "equipment": [
+        "dumbbells",
+        "bench"
+      ],
+      "primaryMuscles": [
+        "Chest",
+        "Triceps"
+      ],
+      "movement": "push",
+      "description": "A low-incline press using a comfortable shoulder range.",
+      "instructions": [
+        "Set the stable bench to a low incline and sit with dumbbells.",
+        "Lie back with feet planted, palms facing and elbows near the torso.",
+        "Press smoothly, then lower only through a comfortable range."
+      ],
+      "formCues": [
+        "Do not force depth or arch the back."
+      ],
+      "safety": [
+        "Use the floor press instead if this bothers the left shoulder.",
+        "Stop or switch to a pain-free alternative if symptoms appear; do not force the range."
+      ],
+      "alternativeIds": [
+        "floor_press",
+        "wall_pushup"
+      ]
+    },
+    {
+      "id": "wall_pushup",
+      "name": "Wall push-up",
+      "equipment": [
+        "bodyweight"
+      ],
+      "primaryMuscles": [
+        "Chest",
+        "Triceps"
+      ],
+      "movement": "push",
+      "description": "A supported, adjustable pushing exercise.",
+      "instructions": [
+        "Place hands on a solid wall around chest height.",
+        "Step back to a comfortable angle.",
+        "Bend the elbows to bring your body toward the wall, then push away."
+      ],
+      "formCues": [
+        "Keep the body in one line."
+      ],
+      "safety": [
+        "Move closer to the wall to reduce effort; stop for shoulder pain."
+      ],
+      "alternativeIds": [
+        "floor_press"
+      ]
+    },
+    {
+      "id": "one_arm_row",
+      "name": "Single-arm DB row",
+      "equipment": [
+        "dumbbells",
+        "bench"
+      ],
+      "primaryMuscles": [
+        "Upper back",
+        "Lats"
+      ],
+      "movement": "pull",
+      "description": "A supported row with one dumbbell.",
+      "instructions": [
+        "Support one hand on a stable bench, with feet grounded.",
+        "Let the other arm hang, then draw the dumbbell toward the hip.",
+        "Lower slowly and change sides after the prescribed reps."
+      ],
+      "formCues": [
+        "Keep the torso still; do not yank or shrug."
+      ],
+      "safety": [
+        "Stop or switch to a pain-free alternative if symptoms appear; do not force the range."
+      ],
+      "alternativeIds": [
+        "trx_row"
+      ]
+    },
+    {
+      "id": "chest_row",
+      "name": "Chest-supported DB row",
+      "equipment": [
+        "dumbbells",
+        "bench"
+      ],
+      "primaryMuscles": [
+        "Upper back",
+        "Lats"
+      ],
+      "movement": "pull",
+      "description": "A bench-supported pulling variation.",
+      "instructions": [
+        "Set the bench to a comfortable incline and lie chest-down with feet grounded.",
+        "Let dumbbells hang with palms facing.",
+        "Row toward the hips, then lower with control."
+      ],
+      "formCues": [
+        "Keep the neck comfortable; avoid jerking."
+      ],
+      "safety": [
+        "Check that the bench is stable and your chest can rest comfortably.",
+        "Stop or switch to a pain-free alternative if symptoms appear; do not force the range."
+      ],
+      "alternativeIds": [
+        "one_arm_row"
+      ]
+    },
+    {
+      "id": "trx_row",
+      "name": "TRX row",
+      "equipment": [
+        "trx"
+      ],
+      "primaryMuscles": [
+        "Upper back",
+        "Lats"
+      ],
+      "movement": "pull",
+      "description": "Adjust row difficulty with body angle.",
+      "instructions": [
+        "Check the rated TRX anchor and straps before loading.",
+        "Hold handles, lean back slightly with body aligned, and straighten arms.",
+        "Pull the chest toward the handles, then lower slowly."
+      ],
+      "formCues": [
+        "Stand more upright to reduce resistance."
+      ],
+      "safety": [
+        "Only use a secure, properly installed anchor.",
+        "Stop or switch to a pain-free alternative if symptoms appear; do not force the range."
+      ],
+      "alternativeIds": [
+        "one_arm_row"
+      ]
+    },
+    {
+      "id": "hammer_curl",
+      "name": "DB hammer curl",
+      "equipment": [
+        "dumbbells"
+      ],
+      "primaryMuscles": [
+        "Biceps",
+        "Forearms"
+      ],
+      "movement": "pull",
+      "description": "A neutral-grip elbow curl.",
+      "instructions": [
+        "Stand tall with dumbbells beside you and palms facing in.",
+        "Keep elbows near your ribs and curl smoothly.",
+        "Lower slowly without swinging."
+      ],
+      "formCues": [
+        "Keep shoulders relaxed."
+      ],
+      "safety": [
+        "Stop or switch to a pain-free alternative if symptoms appear; do not force the range."
+      ],
+      "alternativeIds": []
+    },
+    {
+      "id": "curl",
+      "name": "DB palms-up curl",
+      "equipment": [
+        "dumbbells"
+      ],
+      "primaryMuscles": [
+        "Biceps"
+      ],
+      "movement": "pull",
+      "description": "A controlled palms-up curl.",
+      "instructions": [
+        "Stand with elbows near your ribs and palms facing forward.",
+        "Curl without moving the upper arms.",
+        "Lower slowly to a comfortable straight-arm position."
+      ],
+      "formCues": [
+        "No body swing or wrist bend."
+      ],
+      "safety": [
+        "Stop or switch to a pain-free alternative if symptoms appear; do not force the range."
+      ],
+      "alternativeIds": [
+        "hammer_curl"
+      ]
+    },
+    {
+      "id": "band_rotation",
+      "name": "Band external rotation",
+      "equipment": [
+        "resistance_band"
+      ],
+      "primaryMuscles": [
+        "Rotator cuff"
+      ],
+      "movement": "pull",
+      "description": "Light shoulder rotation with elbow by the ribs.",
+      "instructions": [
+        "Use a very light band anchored securely around elbow height.",
+        "Keep elbow bent at 90 degrees and gently against your side.",
+        "Rotate the forearm outward a small comfortable distance; return slowly."
+      ],
+      "formCues": [
+        "Keep the shoulder down and the torso still."
+      ],
+      "safety": [
+        "Use light resistance only. Skip if it provokes shoulder symptoms.",
+        "Check the band and anchor before use."
+      ],
+      "alternativeIds": [
+        "shoulder_roll"
+      ]
+    },
+    {
+      "id": "bench_squat",
+      "name": "DB goblet squat to bench",
+      "equipment": [
+        "dumbbells",
+        "bench"
+      ],
+      "primaryMuscles": [
+        "Quadriceps",
+        "Glutes"
+      ],
+      "movement": "squat",
+      "description": "Use a stable bench as a depth reference.",
+      "instructions": [
+        "Stand in front of a stable bench with a dumbbell held close to the chest.",
+        "Sit back and down under control until you lightly touch the bench.",
+        "Stand by pushing through your whole feet."
+      ],
+      "formCues": [
+        "Knees follow the toes; do not drop onto the bench."
+      ],
+      "safety": [
+        "Choose a bench height and depth that keep knees comfortable.",
+        "Stop or switch to a pain-free alternative if symptoms appear; do not force the range."
+      ],
+      "alternativeIds": [
+        "trx_squat"
+      ]
+    },
+    {
+      "id": "goblet_squat",
+      "name": "DB goblet squat",
+      "equipment": [
+        "dumbbells"
+      ],
+      "primaryMuscles": [
+        "Quadriceps",
+        "Glutes"
+      ],
+      "movement": "squat",
+      "description": "A front-held squat to a comfortable depth.",
+      "instructions": [
+        "Hold one dumbbell near your chest with feet comfortably spaced.",
+        "Bend hips and knees to a pain-free depth.",
+        "Stand smoothly with feet grounded."
+      ],
+      "formCues": [
+        "Keep the weight close and knees aligned with toes."
+      ],
+      "safety": [
+        "Use the bench version or TRX support if depth or balance is uncomfortable.",
+        "Stop or switch to a pain-free alternative if symptoms appear; do not force the range."
+      ],
+      "alternativeIds": [
+        "bench_squat",
+        "trx_squat"
+      ]
+    },
+    {
+      "id": "rdl",
+      "name": "DB Romanian deadlift",
+      "equipment": [
+        "dumbbells"
+      ],
+      "primaryMuscles": [
+        "Hamstrings",
+        "Glutes"
+      ],
+      "movement": "hinge",
+      "description": "A hip hinge with dumbbells.",
+      "instructions": [
+        "Stand tall with dumbbells close to the thighs and knees slightly bent.",
+        "Push hips back, letting weights track close to the legs.",
+        "Stop before the back rounds, then squeeze glutes to stand."
+      ],
+      "formCues": [
+        "Keep the weights close; move slowly."
+      ],
+      "safety": [
+        "Range depends on maintaining a comfortable spine, not reaching the floor.",
+        "Stop or switch to a pain-free alternative if symptoms appear; do not force the range."
+      ],
+      "alternativeIds": [
+        "hinge_drill",
+        "glute_bridge"
+      ]
+    },
+    {
+      "id": "kickstand_rdl",
+      "name": "DB kickstand Romanian deadlift",
+      "equipment": [
+        "dumbbells"
+      ],
+      "primaryMuscles": [
+        "Hamstrings",
+        "Glutes"
+      ],
+      "movement": "hinge",
+      "description": "A staggered stance hinge with both feet supporting you.",
+      "instructions": [
+        "Set one foot slightly behind as a light kickstand.",
+        "Keep most pressure through the front foot and hinge hips back with dumbbells close.",
+        "Stand smoothly; repeat then change sides."
+      ],
+      "formCues": [
+        "Keep hips level and the rear foot grounded."
+      ],
+      "safety": [
+        "Use light/medium resistance and return to a two-foot RDL if balance is uncertain.",
+        "Stop or switch to a pain-free alternative if symptoms appear; do not force the range."
+      ],
+      "alternativeIds": [
+        "rdl"
+      ]
+    },
+    {
+      "id": "split_squat",
+      "name": "Supported split squat",
+      "equipment": [
+        "dumbbells",
+        "bodyweight"
+      ],
+      "primaryMuscles": [
+        "Quadriceps",
+        "Glutes"
+      ],
+      "movement": "lunge",
+      "description": "A stationary split squat with stable hand support.",
+      "instructions": [
+        "Stand in a staggered stance beside a solid support.",
+        "Hold the support and bend both knees a small comfortable amount.",
+        "Drive through the front foot to stand; finish one side then change."
+      ],
+      "formCues": [
+        "Control the depth; keep the front knee aligned with the toes."
+      ],
+      "safety": [
+        "Start bodyweight. Add one dumbbell only when stable and pain-free.",
+        "Stop or switch to a pain-free alternative if symptoms appear; do not force the range."
+      ],
+      "alternativeIds": [
+        "trx_squat",
+        "bench_squat"
+      ]
+    },
+    {
+      "id": "trx_squat",
+      "name": "TRX-assisted squat",
+      "equipment": [
+        "trx"
+      ],
+      "primaryMuscles": [
+        "Quadriceps",
+        "Glutes"
+      ],
+      "movement": "squat",
+      "description": "Use light strap assistance for a comfortable squat.",
+      "instructions": [
+        "Check the TRX anchor and hold handles with relaxed arms.",
+        "Sit down and back through a comfortable range.",
+        "Stand, using only as much strap assistance as needed."
+      ],
+      "formCues": [
+        "Keep heels down and avoid hanging from the shoulders."
+      ],
+      "safety": [
+        "Use a rated secure anchor; skip if gripping or pulling irritates the shoulder.",
+        "Stop or switch to a pain-free alternative if symptoms appear; do not force the range."
+      ],
+      "alternativeIds": [
+        "bench_squat"
+      ]
+    },
+    {
+      "id": "glute_bridge",
+      "name": "Glute bridge",
+      "equipment": [
+        "bodyweight"
+      ],
+      "primaryMuscles": [
+        "Glutes",
+        "Hamstrings"
+      ],
+      "movement": "hinge",
+      "description": "A floor-based hip extension exercise.",
+      "instructions": [
+        "Lie on your back with knees bent and feet flat.",
+        "Gently brace, then lift hips by squeezing the glutes.",
+        "Pause briefly and lower under control."
+      ],
+      "formCues": [
+        "Stop at a straight line from shoulders to knees; avoid arching."
+      ],
+      "safety": [
+        "Stop if you feel back pain or cramping that does not settle."
+      ],
+      "alternativeIds": [
+        "hinge_drill"
+      ]
+    },
+    {
+      "id": "lateral_walk",
+      "name": "Mini-band lateral walk",
+      "equipment": [
+        "resistance_band"
+      ],
+      "primaryMuscles": [
+        "Glute medius",
+        "Hip stabilizers"
+      ],
+      "movement": "balance",
+      "description": "Short sideways steps against a light loop band.",
+      "instructions": [
+        "Place a light loop band above the knees.",
+        "Use a shallow, comfortable knee bend and take small sideways steps.",
+        "Keep tension in the band and repeat in the other direction."
+      ],
+      "formCues": [
+        "Keep feet parallel and pelvis level."
+      ],
+      "safety": [
+        "Use bodyweight side steps instead if the band or knee bend is uncomfortable.",
+        "Stop or switch to a pain-free alternative if symptoms appear; do not force the range."
+      ],
+      "alternativeIds": []
+    },
+    {
+      "id": "calf_raise",
+      "name": "Supported calf raise",
+      "equipment": [
+        "bodyweight",
+        "dumbbells"
+      ],
+      "primaryMuscles": [
+        "Calves"
+      ],
+      "movement": "balance",
+      "description": "A controlled heel lift with balance support.",
+      "instructions": [
+        "Stand on flat ground with a hand on stable support.",
+        "Rise onto the balls of the feet.",
+        "Pause and lower heels slowly."
+      ],
+      "formCues": [
+        "Keep ankles upright; do not roll out."
+      ],
+      "safety": [
+        "Begin with both feet; add load only while balance stays secure.",
+        "Stop or switch to a pain-free alternative if symptoms appear; do not force the range."
+      ],
+      "alternativeIds": []
+    },
+    {
+      "id": "single_leg_balance",
+      "name": "Supported single-leg balance",
+      "equipment": [
+        "bodyweight"
+      ],
+      "primaryMuscles": [
+        "Hip stabilizers",
+        "Foot stabilizers"
+      ],
+      "movement": "balance",
+      "description": "A steady single-leg hold beside a support.",
+      "instructions": [
+        "Stand beside a stable support with eyes open.",
+        "Lift one foot slightly while keeping the standing knee soft.",
+        "Hold without leaning, then change legs."
+      ],
+      "formCues": [
+        "Light fingertip support is welcome."
+      ],
+      "safety": [
+        "Keep support within reach; do not close your eyes."
+      ],
+      "alternativeIds": [
+        "hip_march"
+      ]
+    },
+    {
+      "id": "dead_bug",
+      "name": "Dead bug",
+      "equipment": [
+        "bodyweight"
+      ],
+      "primaryMuscles": [
+        "Abdominals"
+      ],
+      "movement": "core",
+      "description": "Alternate limb movement while keeping the trunk steady.",
+      "instructions": [
+        "Lie on your back with hips and knees bent and arms comfortable.",
+        "Gently brace and slowly reach one heel away, adding the opposite arm only if comfortable.",
+        "Return and alternate sides."
+      ],
+      "formCues": [
+        "Keep ribs controlled; use a smaller reach if the back arches."
+      ],
+      "safety": [
+        "Keep arms by the sides if lifting them bothers the shoulder.",
+        "Stop or switch to a pain-free alternative if symptoms appear; do not force the range."
+      ],
+      "alternativeIds": [
+        "heel_tap"
+      ]
+    },
+    {
+      "id": "heel_tap",
+      "name": "Supine heel tap",
+      "equipment": [
+        "bodyweight"
+      ],
+      "primaryMuscles": [
+        "Abdominals",
+        "Hip flexors"
+      ],
+      "movement": "core",
+      "description": "A smaller-range alternative to the dead bug.",
+      "instructions": [
+        "Lie on your back with knees bent above the hips.",
+        "Gently brace and lower one heel toward the floor.",
+        "Return and alternate without arching the back."
+      ],
+      "formCues": [
+        "Use a shorter range if needed."
+      ],
+      "safety": [
+        "Stop or switch to a pain-free alternative if symptoms appear; do not force the range."
+      ],
+      "alternativeIds": [
+        "dead_bug"
+      ]
+    },
+    {
+      "id": "bird_dog",
+      "name": "Bird dog",
+      "equipment": [
+        "bodyweight"
+      ],
+      "primaryMuscles": [
+        "Abdominals",
+        "Glutes",
+        "Back stabilizers"
+      ],
+      "movement": "core",
+      "description": "A controlled hands-and-knees stability exercise.",
+      "instructions": [
+        "Set hands under shoulders and knees under hips on a comfortable surface.",
+        "Reach one leg back, adding the opposite arm only if pain-free.",
+        "Return slowly and alternate sides."
+      ],
+      "formCues": [
+        "Keep the pelvis level and the back still."
+      ],
+      "safety": [
+        "Use leg-only reaches or a supine exercise if shoulder support is uncomfortable."
+      ],
+      "alternativeIds": [
+        "dead_bug"
+      ]
+    },
+    {
+      "id": "side_plank_knees",
+      "name": "Side plank from knees",
+      "equipment": [
+        "bodyweight"
+      ],
+      "primaryMuscles": [
+        "Obliques",
+        "Glute medius"
+      ],
+      "movement": "core",
+      "description": "A short-lever side plank.",
+      "instructions": [
+        "Lie on your side with knees bent and elbow under the shoulder.",
+        "Lift hips to align shoulders, hips and knees.",
+        "Breathe during the hold, then lower and switch sides."
+      ],
+      "formCues": [
+        "Keep the supporting shoulder comfortable and avoid sinking."
+      ],
+      "safety": [
+        "Skip if the supporting shoulder hurts; choose dead bug or Pallof press."
+      ],
+      "alternativeIds": [
+        "dead_bug",
+        "pallof"
+      ]
+    },
+    {
+      "id": "pallof",
+      "name": "Standing band Pallof press",
+      "equipment": [
+        "resistance_band"
+      ],
+      "primaryMuscles": [
+        "Abdominals",
+        "Obliques"
+      ],
+      "movement": "core",
+      "description": "Resist rotation with a light band.",
+      "instructions": [
+        "Check a secure chest-height band anchor and stand sideways to it.",
+        "Hold the band near the chest with both hands and a stable stance.",
+        "Press forward only as far as comfortable, resist twisting, then return; change sides."
+      ],
+      "formCues": [
+        "Keep ribs stacked over hips."
+      ],
+      "safety": [
+        "Use light resistance and shorten the reach if the shoulder is uncomfortable.",
+        "Inspect band and anchor."
+      ],
+      "alternativeIds": [
+        "dead_bug"
+      ]
+    },
+    {
+      "id": "suitcase_carry",
+      "name": "DB suitcase carry",
+      "equipment": [
+        "dumbbells"
+      ],
+      "primaryMuscles": [
+        "Obliques",
+        "Grip",
+        "Hip stabilizers"
+      ],
+      "movement": "carry",
+      "description": "Carry one dumbbell while staying upright.",
+      "instructions": [
+        "Pick up one manageable dumbbell safely.",
+        "Walk slowly through a clear, level space without leaning.",
+        "Set it down safely and change hands."
+      ],
+      "formCues": [
+        "Use short controlled steps and breathe."
+      ],
+      "safety": [
+        "Do not carry through shoulder pain or across obstacles."
+      ],
+      "alternativeIds": [
+        "hip_march"
+      ]
+    },
+    {
+      "id": "farmer_carry",
+      "name": "DB farmer carry",
+      "equipment": [
+        "dumbbells"
+      ],
+      "primaryMuscles": [
+        "Grip",
+        "Trunk",
+        "Glutes"
+      ],
+      "movement": "carry",
+      "description": "Carry two dumbbells with upright posture.",
+      "instructions": [
+        "Pick up two manageable dumbbells safely.",
+        "Walk through a clear, level space with relaxed shoulders.",
+        "Set weights down under control."
+      ],
+      "formCues": [
+        "Keep steps steady; do not shrug."
+      ],
+      "safety": [
+        "Use a lighter load or one-hand carry if needed; stop for shoulder pain."
+      ],
+      "alternativeIds": [
+        "suitcase_carry"
+      ]
+    },
+    {
+      "id": "light_bag",
+      "name": "Optional light straight-punch bag drill",
+      "equipment": [
+        "heavy_bag"
+      ],
+      "primaryMuscles": [
+        "Trunk",
+        "Shoulders",
+        "Arms"
+      ],
+      "movement": "boxing",
+      "description": "Light coordination work only, with a non-boxing substitute provided.",
+      "instructions": [
+        "Wear suitable gloves and hand wraps; stand balanced near the bag.",
+        "Use gentle alternating straight punches at comfortable reach.",
+        "Reset between punches and keep any foot pivot small and pain-free."
+      ],
+      "formCues": [
+        "Light contact only; never chase power or lock the elbows."
+      ],
+      "safety": [
+        "Optional: omit for any shoulder, wrist or knee symptoms.",
+        "Do not punch without gloves/wraps or an appropriate stable bag."
+      ],
+      "alternativeIds": [
+        "pallof"
+      ]
+    }
+  ],
+  "workouts": [
+    {
+      "id": "w1-upper",
+      "name": "Upper body · Week 1",
+      "category": "upper_body",
+      "programWeek": 1,
+      "suggestedDay": 1,
+      "isOptional": false,
+      "strengthDurationSeconds": 1800,
+      "warmUp": {
+        "durationSeconds": 240,
+        "exercises": [
+          {
+            "exerciseId": "march",
+            "prescription": {
+              "quantity": 40,
+              "unit": "seconds",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "shoulder_roll",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hinge_drill",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hip_march",
+            "prescription": {
+              "quantity": 6,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "push-pull",
+          "title": "Push + pull",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "floor_press",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "one_arm_row",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "hammer_curl",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "band_rotation",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            }
+          ]
+        },
+        {
+          "id": "arms-core",
+          "title": "Arms + core",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "trx_row",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M",
+              "modification": "Choose the strap angle that leaves 2–3 clean reps in reserve."
+            },
+            {
+              "exerciseId": "hammer_curl",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "dead_bug",
+              "prescription": {
+                "quantity": 6,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "suitcase_carry",
+              "prescription": {
+                "quantity": 20,
+                "unit": "steps",
+                "perSide": true
+              },
+              "resistance": "M"
+            }
+          ]
+        }
+      ],
+      "notes": "Establish comfortable technique and baseline loads. Use L/M resistance; leave the prescribed reserve on every set. Complete exercises in order and repeat only while technique stays controlled. Rest between exercises and rounds as needed; 60–120 seconds or longer is welcome for demanding sets. Do not maximize rounds or shorten rest to beat the timer."
+    },
+    {
+      "id": "w1-lower",
+      "name": "Lower body · Week 1",
+      "category": "lower_body",
+      "programWeek": 1,
+      "suggestedDay": 2,
+      "isOptional": false,
+      "strengthDurationSeconds": 1800,
+      "warmUp": {
+        "durationSeconds": 240,
+        "exercises": [
+          {
+            "exerciseId": "march",
+            "prescription": {
+              "quantity": 40,
+              "unit": "seconds",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "ankle_rock",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hinge_drill",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hip_march",
+            "prescription": {
+              "quantity": 6,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "squat-hinge",
+          "title": "Squat + hinge",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "bench_squat",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "rdl",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "calf_raise",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "dead_bug",
+              "prescription": {
+                "quantity": 6,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            }
+          ]
+        },
+        {
+          "id": "hips-balance",
+          "title": "Hips + balance",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "split_squat",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "glute_bridge",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "hip_march",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "single_leg_balance",
+              "prescription": {
+                "quantity": 20,
+                "unit": "seconds",
+                "perSide": true
+              },
+              "resistance": "BW"
+            }
+          ]
+        }
+      ],
+      "notes": "Establish comfortable technique and baseline loads. Use L/M resistance; leave the prescribed reserve on every set. Complete exercises in order and repeat only while technique stays controlled. Rest between exercises and rounds as needed; 60–120 seconds or longer is welcome for demanding sets. Do not maximize rounds or shorten rest to beat the timer."
+    },
+    {
+      "id": "w1-upper-core",
+      "name": "Upper body + core · Week 1",
+      "category": "upper_body",
+      "programWeek": 1,
+      "suggestedDay": 3,
+      "isOptional": false,
+      "strengthDurationSeconds": 1800,
+      "warmUp": {
+        "durationSeconds": 240,
+        "exercises": [
+          {
+            "exerciseId": "march",
+            "prescription": {
+              "quantity": 40,
+              "unit": "seconds",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "shoulder_roll",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hinge_drill",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hip_march",
+            "prescription": {
+              "quantity": 6,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "supported-strength",
+          "title": "Supported strength",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "floor_press",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "one_arm_row",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "curl",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "pallof",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            }
+          ]
+        },
+        {
+          "id": "trunk-carry",
+          "title": "Trunk + carry",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "trx_row",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "bird_dog",
+              "prescription": {
+                "quantity": 6,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "side_plank_knees",
+              "prescription": {
+                "quantity": 20,
+                "unit": "seconds",
+                "perSide": true
+              },
+              "resistance": "BW",
+              "modification": "Use dead bug instead if the supporting shoulder is uncomfortable."
+            },
+            {
+              "exerciseId": "farmer_carry",
+              "prescription": {
+                "quantity": 20,
+                "unit": "steps",
+                "perSide": false
+              },
+              "resistance": "M"
+            }
+          ]
+        }
+      ],
+      "notes": "Establish comfortable technique and baseline loads. Use L/M resistance; leave the prescribed reserve on every set. Complete exercises in order and repeat only while technique stays controlled. Rest between exercises and rounds as needed; 60–120 seconds or longer is welcome for demanding sets. Do not maximize rounds or shorten rest to beat the timer."
+    },
+    {
+      "id": "w1-full",
+      "name": "Full body · Week 1",
+      "category": "full_body",
+      "programWeek": 1,
+      "suggestedDay": 4,
+      "isOptional": false,
+      "strengthDurationSeconds": 3600,
+      "warmUp": {
+        "durationSeconds": 240,
+        "exercises": [
+          {
+            "exerciseId": "march",
+            "prescription": {
+              "quantity": 40,
+              "unit": "seconds",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "ankle_rock",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hinge_drill",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hip_march",
+            "prescription": {
+              "quantity": 6,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "foundations",
+          "title": "Foundations",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "bench_squat",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "floor_press",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "one_arm_row",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "dead_bug",
+              "prescription": {
+                "quantity": 6,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            }
+          ]
+        },
+        {
+          "id": "hinge-stability",
+          "title": "Hinge + stability",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "rdl",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "hip_march",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "pallof",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "calf_raise",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "BW"
+            }
+          ]
+        },
+        {
+          "id": "single-leg-pull",
+          "title": "Single leg + pull",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "split_squat",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "trx_row",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "lateral_walk",
+              "prescription": {
+                "quantity": 8,
+                "unit": "steps",
+                "perSide": true
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "bird_dog",
+              "prescription": {
+                "quantity": 6,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            }
+          ]
+        },
+        {
+          "id": "carry-core",
+          "title": "Carry + core",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "glute_bridge",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "suitcase_carry",
+              "prescription": {
+                "quantity": 20,
+                "unit": "steps",
+                "perSide": true
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "heel_tap",
+              "prescription": {
+                "quantity": 6,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "band_rotation",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            }
+          ]
+        }
+      ],
+      "notes": "Establish comfortable technique and baseline loads. Use L/M resistance; leave the prescribed reserve on every set. Complete exercises in order and repeat only while technique stays controlled. Rest between exercises and rounds as needed; 60–120 seconds or longer is welcome for demanding sets. Do not maximize rounds or shorten rest to beat the timer."
+    },
+    {
+      "id": "w1-optional-lower",
+      "name": "Optional lower + stability · Week 1",
+      "category": "lower_body",
+      "programWeek": 1,
+      "suggestedDay": 5,
+      "isOptional": true,
+      "strengthDurationSeconds": 1800,
+      "warmUp": {
+        "durationSeconds": 240,
+        "exercises": [
+          {
+            "exerciseId": "march",
+            "prescription": {
+              "quantity": 40,
+              "unit": "seconds",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "ankle_rock",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hinge_drill",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hip_march",
+            "prescription": {
+              "quantity": 6,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "easy-lower",
+          "title": "Easy lower body",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "trx_squat",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "kickstand_rdl",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "glute_bridge",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "hip_march",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            }
+          ]
+        },
+        {
+          "id": "stability-core",
+          "title": "Stability + core",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "lateral_walk",
+              "prescription": {
+                "quantity": 8,
+                "unit": "steps",
+                "perSide": true
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "single_leg_balance",
+              "prescription": {
+                "quantity": 20,
+                "unit": "seconds",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "dead_bug",
+              "prescription": {
+                "quantity": 6,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "pallof",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            }
+          ]
+        }
+      ],
+      "notes": "Establish comfortable technique and baseline loads. Use L/M resistance; leave the prescribed reserve on every set. Complete exercises in order and repeat only while technique stays controlled. Rest between exercises and rounds as needed; 60–120 seconds or longer is welcome for demanding sets. Do not maximize rounds or shorten rest to beat the timer. This is optional: skip it when fatigued, sore, or not recovered from the primary days."
+    },
+    {
+      "id": "w1-core",
+      "name": "Supplemental core · Week 1",
+      "category": "supplemental_core",
+      "programWeek": 1,
+      "suggestedDay": 3,
+      "isOptional": true,
+      "strengthDurationSeconds": 900,
+      "warmUp": {
+        "durationSeconds": 240,
+        "exercises": [
+          {
+            "exerciseId": "march",
+            "prescription": {
+              "quantity": 40,
+              "unit": "seconds",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "ankle_rock",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hinge_drill",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hip_march",
+            "prescription": {
+              "quantity": 6,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "supplemental-core",
+          "title": "Supplemental core",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "dead_bug",
+              "prescription": {
+                "quantity": 6,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "pallof",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "bird_dog",
+              "prescription": {
+                "quantity": 6,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "side_plank_knees",
+              "prescription": {
+                "quantity": 20,
+                "unit": "seconds",
+                "perSide": true
+              },
+              "resistance": "BW",
+              "modification": "Use heel taps if shoulder loading is uncomfortable."
+            }
+          ]
+        }
+      ],
+      "notes": "Establish comfortable technique and baseline loads. Use L/M resistance; leave the prescribed reserve on every set. Complete exercises in order and repeat only while technique stays controlled. Rest between exercises and rounds as needed; 60–120 seconds or longer is welcome for demanding sets. Do not maximize rounds or shorten rest to beat the timer. This is optional: skip it when fatigued, sore, or not recovered from the primary days."
+    },
+    {
+      "id": "w2-upper",
+      "name": "Upper body · Week 2",
+      "category": "upper_body",
+      "programWeek": 2,
+      "suggestedDay": 1,
+      "isOptional": false,
+      "strengthDurationSeconds": 1800,
+      "warmUp": {
+        "durationSeconds": 240,
+        "exercises": [
+          {
+            "exerciseId": "march",
+            "prescription": {
+              "quantity": 40,
+              "unit": "seconds",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "shoulder_roll",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hinge_drill",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hip_march",
+            "prescription": {
+              "quantity": 6,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "push-pull",
+          "title": "Push + pull",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "floor_press",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M",
+              "modification": "Use a three-second lowering phase; keep the same or lighter resistance."
+            },
+            {
+              "exerciseId": "one_arm_row",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "curl",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "band_rotation",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            }
+          ]
+        },
+        {
+          "id": "arms-core",
+          "title": "Arms + core",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "trx_row",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M",
+              "modification": "Choose the strap angle that leaves 2–3 clean reps in reserve."
+            },
+            {
+              "exerciseId": "hammer_curl",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "dead_bug",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "suitcase_carry",
+              "prescription": {
+                "quantity": 20,
+                "unit": "steps",
+                "perSide": true
+              },
+              "resistance": "M"
+            }
+          ]
+        }
+      ],
+      "notes": "Repeat the foundation lifts. Use a three-second lowering phase on presses and squats with the same or lighter load; do not add load and tempo together. Complete exercises in order and repeat only while technique stays controlled. Rest between exercises and rounds as needed; 60–120 seconds or longer is welcome for demanding sets. Do not maximize rounds or shorten rest to beat the timer."
+    },
+    {
+      "id": "w2-lower",
+      "name": "Lower body · Week 2",
+      "category": "lower_body",
+      "programWeek": 2,
+      "suggestedDay": 2,
+      "isOptional": false,
+      "strengthDurationSeconds": 1800,
+      "warmUp": {
+        "durationSeconds": 240,
+        "exercises": [
+          {
+            "exerciseId": "march",
+            "prescription": {
+              "quantity": 40,
+              "unit": "seconds",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "ankle_rock",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hinge_drill",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hip_march",
+            "prescription": {
+              "quantity": 6,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "squat-hinge",
+          "title": "Squat + hinge",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "bench_squat",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M",
+              "modification": "Use a three-second lowering phase; keep the same or lighter resistance."
+            },
+            {
+              "exerciseId": "rdl",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "calf_raise",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "dead_bug",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            }
+          ]
+        },
+        {
+          "id": "hips-balance",
+          "title": "Hips + balance",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "split_squat",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "glute_bridge",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "hip_march",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "single_leg_balance",
+              "prescription": {
+                "quantity": 20,
+                "unit": "seconds",
+                "perSide": true
+              },
+              "resistance": "BW"
+            }
+          ]
+        }
+      ],
+      "notes": "Repeat the foundation lifts. Use a three-second lowering phase on presses and squats with the same or lighter load; do not add load and tempo together. Complete exercises in order and repeat only while technique stays controlled. Rest between exercises and rounds as needed; 60–120 seconds or longer is welcome for demanding sets. Do not maximize rounds or shorten rest to beat the timer."
+    },
+    {
+      "id": "w2-upper-core",
+      "name": "Upper body + core · Week 2",
+      "category": "upper_body",
+      "programWeek": 2,
+      "suggestedDay": 3,
+      "isOptional": false,
+      "strengthDurationSeconds": 1800,
+      "warmUp": {
+        "durationSeconds": 240,
+        "exercises": [
+          {
+            "exerciseId": "march",
+            "prescription": {
+              "quantity": 40,
+              "unit": "seconds",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "shoulder_roll",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hinge_drill",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hip_march",
+            "prescription": {
+              "quantity": 6,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "supported-strength",
+          "title": "Supported strength",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "floor_press",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "one_arm_row",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "curl",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "pallof",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            }
+          ]
+        },
+        {
+          "id": "trunk-carry",
+          "title": "Trunk + carry",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "trx_row",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "bird_dog",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "side_plank_knees",
+              "prescription": {
+                "quantity": 20,
+                "unit": "seconds",
+                "perSide": true
+              },
+              "resistance": "BW",
+              "modification": "Use dead bug instead if the supporting shoulder is uncomfortable."
+            },
+            {
+              "exerciseId": "farmer_carry",
+              "prescription": {
+                "quantity": 20,
+                "unit": "steps",
+                "perSide": false
+              },
+              "resistance": "M"
+            }
+          ]
+        }
+      ],
+      "notes": "Repeat the foundation lifts. Use a three-second lowering phase on presses and squats with the same or lighter load; do not add load and tempo together. Complete exercises in order and repeat only while technique stays controlled. Rest between exercises and rounds as needed; 60–120 seconds or longer is welcome for demanding sets. Do not maximize rounds or shorten rest to beat the timer."
+    },
+    {
+      "id": "w2-full",
+      "name": "Full body · Week 2",
+      "category": "full_body",
+      "programWeek": 2,
+      "suggestedDay": 4,
+      "isOptional": false,
+      "strengthDurationSeconds": 3600,
+      "warmUp": {
+        "durationSeconds": 240,
+        "exercises": [
+          {
+            "exerciseId": "march",
+            "prescription": {
+              "quantity": 40,
+              "unit": "seconds",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "ankle_rock",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hinge_drill",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hip_march",
+            "prescription": {
+              "quantity": 6,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "foundations",
+          "title": "Foundations",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "bench_squat",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "floor_press",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "one_arm_row",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "dead_bug",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            }
+          ]
+        },
+        {
+          "id": "hinge-stability",
+          "title": "Hinge + stability",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "rdl",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "hip_march",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "pallof",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "calf_raise",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "BW"
+            }
+          ]
+        },
+        {
+          "id": "single-leg-pull",
+          "title": "Single leg + pull",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "split_squat",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "trx_row",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "lateral_walk",
+              "prescription": {
+                "quantity": 8,
+                "unit": "steps",
+                "perSide": true
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "bird_dog",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            }
+          ]
+        },
+        {
+          "id": "carry-core",
+          "title": "Carry + core",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "glute_bridge",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "suitcase_carry",
+              "prescription": {
+                "quantity": 20,
+                "unit": "steps",
+                "perSide": true
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "heel_tap",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "band_rotation",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            }
+          ]
+        }
+      ],
+      "notes": "Repeat the foundation lifts. Use a three-second lowering phase on presses and squats with the same or lighter load; do not add load and tempo together. Complete exercises in order and repeat only while technique stays controlled. Rest between exercises and rounds as needed; 60–120 seconds or longer is welcome for demanding sets. Do not maximize rounds or shorten rest to beat the timer."
+    },
+    {
+      "id": "w2-optional-lower",
+      "name": "Optional lower + stability · Week 2",
+      "category": "lower_body",
+      "programWeek": 2,
+      "suggestedDay": 5,
+      "isOptional": true,
+      "strengthDurationSeconds": 1800,
+      "warmUp": {
+        "durationSeconds": 240,
+        "exercises": [
+          {
+            "exerciseId": "march",
+            "prescription": {
+              "quantity": 40,
+              "unit": "seconds",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "ankle_rock",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hinge_drill",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hip_march",
+            "prescription": {
+              "quantity": 6,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "easy-lower",
+          "title": "Easy lower body",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "trx_squat",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "kickstand_rdl",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "glute_bridge",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "hip_march",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            }
+          ]
+        },
+        {
+          "id": "stability-core",
+          "title": "Stability + core",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "lateral_walk",
+              "prescription": {
+                "quantity": 8,
+                "unit": "steps",
+                "perSide": true
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "single_leg_balance",
+              "prescription": {
+                "quantity": 20,
+                "unit": "seconds",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "dead_bug",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "pallof",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            }
+          ]
+        }
+      ],
+      "notes": "Repeat the foundation lifts. Use a three-second lowering phase on presses and squats with the same or lighter load; do not add load and tempo together. Complete exercises in order and repeat only while technique stays controlled. Rest between exercises and rounds as needed; 60–120 seconds or longer is welcome for demanding sets. Do not maximize rounds or shorten rest to beat the timer. This is optional: skip it when fatigued, sore, or not recovered from the primary days."
+    },
+    {
+      "id": "w2-core",
+      "name": "Supplemental core · Week 2",
+      "category": "supplemental_core",
+      "programWeek": 2,
+      "suggestedDay": 3,
+      "isOptional": true,
+      "strengthDurationSeconds": 900,
+      "warmUp": {
+        "durationSeconds": 240,
+        "exercises": [
+          {
+            "exerciseId": "march",
+            "prescription": {
+              "quantity": 40,
+              "unit": "seconds",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "ankle_rock",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hinge_drill",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hip_march",
+            "prescription": {
+              "quantity": 6,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "supplemental-core",
+          "title": "Supplemental core",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "dead_bug",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "pallof",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "bird_dog",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "side_plank_knees",
+              "prescription": {
+                "quantity": 20,
+                "unit": "seconds",
+                "perSide": true
+              },
+              "resistance": "BW",
+              "modification": "Use heel taps if shoulder loading is uncomfortable."
+            }
+          ]
+        }
+      ],
+      "notes": "Repeat the foundation lifts. Use a three-second lowering phase on presses and squats with the same or lighter load; do not add load and tempo together. Complete exercises in order and repeat only while technique stays controlled. Rest between exercises and rounds as needed; 60–120 seconds or longer is welcome for demanding sets. Do not maximize rounds or shorten rest to beat the timer. This is optional: skip it when fatigued, sore, or not recovered from the primary days."
+    },
+    {
+      "id": "w3-upper",
+      "name": "Upper body · Week 3",
+      "category": "upper_body",
+      "programWeek": 3,
+      "suggestedDay": 1,
+      "isOptional": false,
+      "strengthDurationSeconds": 1800,
+      "warmUp": {
+        "durationSeconds": 240,
+        "exercises": [
+          {
+            "exerciseId": "march",
+            "prescription": {
+              "quantity": 40,
+              "unit": "seconds",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "shoulder_roll",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hinge_drill",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hip_march",
+            "prescription": {
+              "quantity": 6,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "push-pull",
+          "title": "Push + pull",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "incline_press",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "chest_row",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "hammer_curl",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "band_rotation",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            }
+          ]
+        },
+        {
+          "id": "arms-core",
+          "title": "Arms + core",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "trx_row",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M",
+              "modification": "Choose the strap angle that leaves 2–3 clean reps in reserve."
+            },
+            {
+              "exerciseId": "hammer_curl",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "dead_bug",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "suitcase_carry",
+              "prescription": {
+                "quantity": 24,
+                "unit": "steps",
+                "perSide": true
+              },
+              "resistance": "M"
+            }
+          ]
+        }
+      ],
+      "notes": "Introduce supported variations while retaining squat, hinge, push, pull and carry patterns. Add the smallest load increment only after clean, pain-free sets. Complete exercises in order and repeat only while technique stays controlled. Rest between exercises and rounds as needed; 60–120 seconds or longer is welcome for demanding sets. Do not maximize rounds or shorten rest to beat the timer."
+    },
+    {
+      "id": "w3-lower",
+      "name": "Lower body · Week 3",
+      "category": "lower_body",
+      "programWeek": 3,
+      "suggestedDay": 2,
+      "isOptional": false,
+      "strengthDurationSeconds": 1800,
+      "warmUp": {
+        "durationSeconds": 240,
+        "exercises": [
+          {
+            "exerciseId": "march",
+            "prescription": {
+              "quantity": 40,
+              "unit": "seconds",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "ankle_rock",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hinge_drill",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hip_march",
+            "prescription": {
+              "quantity": 6,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "squat-hinge",
+          "title": "Squat + hinge",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "goblet_squat",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "rdl",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "calf_raise",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "dead_bug",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            }
+          ]
+        },
+        {
+          "id": "hips-balance",
+          "title": "Hips + balance",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "split_squat",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "glute_bridge",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "hip_march",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "single_leg_balance",
+              "prescription": {
+                "quantity": 25,
+                "unit": "seconds",
+                "perSide": true
+              },
+              "resistance": "BW"
+            }
+          ]
+        }
+      ],
+      "notes": "Introduce supported variations while retaining squat, hinge, push, pull and carry patterns. Add the smallest load increment only after clean, pain-free sets. Complete exercises in order and repeat only while technique stays controlled. Rest between exercises and rounds as needed; 60–120 seconds or longer is welcome for demanding sets. Do not maximize rounds or shorten rest to beat the timer."
+    },
+    {
+      "id": "w3-upper-core",
+      "name": "Upper body + core · Week 3",
+      "category": "upper_body",
+      "programWeek": 3,
+      "suggestedDay": 3,
+      "isOptional": false,
+      "strengthDurationSeconds": 1800,
+      "warmUp": {
+        "durationSeconds": 240,
+        "exercises": [
+          {
+            "exerciseId": "march",
+            "prescription": {
+              "quantity": 40,
+              "unit": "seconds",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "shoulder_roll",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hinge_drill",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hip_march",
+            "prescription": {
+              "quantity": 6,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "supported-strength",
+          "title": "Supported strength",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "floor_press",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "one_arm_row",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "curl",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "pallof",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            }
+          ]
+        },
+        {
+          "id": "trunk-carry",
+          "title": "Trunk + carry",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "trx_row",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "bird_dog",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "side_plank_knees",
+              "prescription": {
+                "quantity": 25,
+                "unit": "seconds",
+                "perSide": true
+              },
+              "resistance": "BW",
+              "modification": "Use dead bug instead if the supporting shoulder is uncomfortable."
+            },
+            {
+              "exerciseId": "farmer_carry",
+              "prescription": {
+                "quantity": 24,
+                "unit": "steps",
+                "perSide": false
+              },
+              "resistance": "M"
+            }
+          ]
+        }
+      ],
+      "notes": "Introduce supported variations while retaining squat, hinge, push, pull and carry patterns. Add the smallest load increment only after clean, pain-free sets. Complete exercises in order and repeat only while technique stays controlled. Rest between exercises and rounds as needed; 60–120 seconds or longer is welcome for demanding sets. Do not maximize rounds or shorten rest to beat the timer."
+    },
+    {
+      "id": "w3-full",
+      "name": "Full body · Week 3",
+      "category": "full_body",
+      "programWeek": 3,
+      "suggestedDay": 4,
+      "isOptional": false,
+      "strengthDurationSeconds": 3600,
+      "warmUp": {
+        "durationSeconds": 240,
+        "exercises": [
+          {
+            "exerciseId": "march",
+            "prescription": {
+              "quantity": 40,
+              "unit": "seconds",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "ankle_rock",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hinge_drill",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hip_march",
+            "prescription": {
+              "quantity": 6,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "foundations",
+          "title": "Foundations",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "goblet_squat",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "floor_press",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "one_arm_row",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "dead_bug",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            }
+          ]
+        },
+        {
+          "id": "hinge-stability",
+          "title": "Hinge + stability",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "rdl",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "hip_march",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "pallof",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "calf_raise",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "L"
+            }
+          ]
+        },
+        {
+          "id": "single-leg-pull",
+          "title": "Single leg + pull",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "split_squat",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "trx_row",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "lateral_walk",
+              "prescription": {
+                "quantity": 10,
+                "unit": "steps",
+                "perSide": true
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "bird_dog",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            }
+          ]
+        },
+        {
+          "id": "carry-core",
+          "title": "Carry + core",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "glute_bridge",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "suitcase_carry",
+              "prescription": {
+                "quantity": 24,
+                "unit": "steps",
+                "perSide": true
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "heel_tap",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "band_rotation",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            }
+          ]
+        }
+      ],
+      "notes": "Introduce supported variations while retaining squat, hinge, push, pull and carry patterns. Add the smallest load increment only after clean, pain-free sets. Complete exercises in order and repeat only while technique stays controlled. Rest between exercises and rounds as needed; 60–120 seconds or longer is welcome for demanding sets. Do not maximize rounds or shorten rest to beat the timer."
+    },
+    {
+      "id": "w3-optional-lower",
+      "name": "Optional lower + stability · Week 3",
+      "category": "lower_body",
+      "programWeek": 3,
+      "suggestedDay": 5,
+      "isOptional": true,
+      "strengthDurationSeconds": 1800,
+      "warmUp": {
+        "durationSeconds": 240,
+        "exercises": [
+          {
+            "exerciseId": "march",
+            "prescription": {
+              "quantity": 40,
+              "unit": "seconds",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "ankle_rock",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hinge_drill",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hip_march",
+            "prescription": {
+              "quantity": 6,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "easy-lower",
+          "title": "Easy lower body",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "trx_squat",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "kickstand_rdl",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "glute_bridge",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "hip_march",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            }
+          ]
+        },
+        {
+          "id": "stability-core",
+          "title": "Stability + core",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "lateral_walk",
+              "prescription": {
+                "quantity": 8,
+                "unit": "steps",
+                "perSide": true
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "single_leg_balance",
+              "prescription": {
+                "quantity": 25,
+                "unit": "seconds",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "dead_bug",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "pallof",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            }
+          ]
+        }
+      ],
+      "notes": "Introduce supported variations while retaining squat, hinge, push, pull and carry patterns. Add the smallest load increment only after clean, pain-free sets. Complete exercises in order and repeat only while technique stays controlled. Rest between exercises and rounds as needed; 60–120 seconds or longer is welcome for demanding sets. Do not maximize rounds or shorten rest to beat the timer. This is optional: skip it when fatigued, sore, or not recovered from the primary days."
+    },
+    {
+      "id": "w3-core",
+      "name": "Supplemental core · Week 3",
+      "category": "supplemental_core",
+      "programWeek": 3,
+      "suggestedDay": 3,
+      "isOptional": true,
+      "strengthDurationSeconds": 900,
+      "warmUp": {
+        "durationSeconds": 240,
+        "exercises": [
+          {
+            "exerciseId": "march",
+            "prescription": {
+              "quantity": 40,
+              "unit": "seconds",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "ankle_rock",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hinge_drill",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hip_march",
+            "prescription": {
+              "quantity": 6,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "supplemental-core",
+          "title": "Supplemental core",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "dead_bug",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "pallof",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "bird_dog",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "side_plank_knees",
+              "prescription": {
+                "quantity": 25,
+                "unit": "seconds",
+                "perSide": true
+              },
+              "resistance": "BW",
+              "modification": "Use heel taps if shoulder loading is uncomfortable."
+            }
+          ]
+        }
+      ],
+      "notes": "Introduce supported variations while retaining squat, hinge, push, pull and carry patterns. Add the smallest load increment only after clean, pain-free sets. Complete exercises in order and repeat only while technique stays controlled. Rest between exercises and rounds as needed; 60–120 seconds or longer is welcome for demanding sets. Do not maximize rounds or shorten rest to beat the timer. This is optional: skip it when fatigued, sore, or not recovered from the primary days."
+    },
+    {
+      "id": "w4-upper",
+      "name": "Upper body · Week 4",
+      "category": "upper_body",
+      "programWeek": 4,
+      "suggestedDay": 1,
+      "isOptional": false,
+      "strengthDurationSeconds": 1800,
+      "warmUp": {
+        "durationSeconds": 240,
+        "exercises": [
+          {
+            "exerciseId": "march",
+            "prescription": {
+              "quantity": 40,
+              "unit": "seconds",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "shoulder_roll",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hinge_drill",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hip_march",
+            "prescription": {
+              "quantity": 6,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "push-pull",
+          "title": "Push + pull",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "incline_press",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "chest_row",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "curl",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "band_rotation",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            }
+          ]
+        },
+        {
+          "id": "arms-core",
+          "title": "Arms + core",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "trx_row",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M",
+              "modification": "Choose the strap angle that leaves 2–3 clean reps in reserve."
+            },
+            {
+              "exerciseId": "hammer_curl",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "dead_bug",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "suitcase_carry",
+              "prescription": {
+                "quantity": 24,
+                "unit": "steps",
+                "perSide": true
+              },
+              "resistance": "M"
+            }
+          ]
+        }
+      ],
+      "notes": "Build controlled volume with moderate loads. Optional light bag work is coordination practice with a non-boxing substitute. Complete exercises in order and repeat only while technique stays controlled. Rest between exercises and rounds as needed; 60–120 seconds or longer is welcome for demanding sets. Do not maximize rounds or shorten rest to beat the timer."
+    },
+    {
+      "id": "w4-lower",
+      "name": "Lower body · Week 4",
+      "category": "lower_body",
+      "programWeek": 4,
+      "suggestedDay": 2,
+      "isOptional": false,
+      "strengthDurationSeconds": 1800,
+      "warmUp": {
+        "durationSeconds": 240,
+        "exercises": [
+          {
+            "exerciseId": "march",
+            "prescription": {
+              "quantity": 40,
+              "unit": "seconds",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "ankle_rock",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hinge_drill",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hip_march",
+            "prescription": {
+              "quantity": 6,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "squat-hinge",
+          "title": "Squat + hinge",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "goblet_squat",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "rdl",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "calf_raise",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "dead_bug",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            }
+          ]
+        },
+        {
+          "id": "hips-balance",
+          "title": "Hips + balance",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "split_squat",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "glute_bridge",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "hip_march",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "single_leg_balance",
+              "prescription": {
+                "quantity": 25,
+                "unit": "seconds",
+                "perSide": true
+              },
+              "resistance": "BW"
+            }
+          ]
+        }
+      ],
+      "notes": "Build controlled volume with moderate loads. Optional light bag work is coordination practice with a non-boxing substitute. Complete exercises in order and repeat only while technique stays controlled. Rest between exercises and rounds as needed; 60–120 seconds or longer is welcome for demanding sets. Do not maximize rounds or shorten rest to beat the timer."
+    },
+    {
+      "id": "w4-upper-core",
+      "name": "Upper body + core · Week 4",
+      "category": "upper_body",
+      "programWeek": 4,
+      "suggestedDay": 3,
+      "isOptional": false,
+      "strengthDurationSeconds": 1800,
+      "warmUp": {
+        "durationSeconds": 240,
+        "exercises": [
+          {
+            "exerciseId": "march",
+            "prescription": {
+              "quantity": 40,
+              "unit": "seconds",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "shoulder_roll",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hinge_drill",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hip_march",
+            "prescription": {
+              "quantity": 6,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "supported-strength",
+          "title": "Supported strength",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "floor_press",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "one_arm_row",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "curl",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "pallof",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            }
+          ]
+        },
+        {
+          "id": "trunk-carry",
+          "title": "Trunk + carry",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "trx_row",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "bird_dog",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "side_plank_knees",
+              "prescription": {
+                "quantity": 25,
+                "unit": "seconds",
+                "perSide": true
+              },
+              "resistance": "BW",
+              "modification": "Use dead bug instead if the supporting shoulder is uncomfortable."
+            },
+            {
+              "exerciseId": "farmer_carry",
+              "prescription": {
+                "quantity": 24,
+                "unit": "steps",
+                "perSide": false
+              },
+              "resistance": "M"
+            }
+          ]
+        }
+      ],
+      "notes": "Build controlled volume with moderate loads. Optional light bag work is coordination practice with a non-boxing substitute. Complete exercises in order and repeat only while technique stays controlled. Rest between exercises and rounds as needed; 60–120 seconds or longer is welcome for demanding sets. Do not maximize rounds or shorten rest to beat the timer."
+    },
+    {
+      "id": "w4-full",
+      "name": "Full body · Week 4",
+      "category": "full_body",
+      "programWeek": 4,
+      "suggestedDay": 4,
+      "isOptional": false,
+      "strengthDurationSeconds": 3600,
+      "warmUp": {
+        "durationSeconds": 240,
+        "exercises": [
+          {
+            "exerciseId": "march",
+            "prescription": {
+              "quantity": 40,
+              "unit": "seconds",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "ankle_rock",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hinge_drill",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hip_march",
+            "prescription": {
+              "quantity": 6,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "foundations",
+          "title": "Foundations",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "goblet_squat",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "floor_press",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "one_arm_row",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "dead_bug",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            }
+          ]
+        },
+        {
+          "id": "hinge-stability",
+          "title": "Hinge + stability",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "rdl",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "hip_march",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "pallof",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "calf_raise",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "L"
+            }
+          ]
+        },
+        {
+          "id": "single-leg-pull",
+          "title": "Single leg + pull",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "split_squat",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "trx_row",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "lateral_walk",
+              "prescription": {
+                "quantity": 10,
+                "unit": "steps",
+                "perSide": true
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "bird_dog",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            }
+          ]
+        },
+        {
+          "id": "carry-core",
+          "title": "Carry + core",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "glute_bridge",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "suitcase_carry",
+              "prescription": {
+                "quantity": 24,
+                "unit": "steps",
+                "perSide": true
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "heel_tap",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "light_bag",
+              "prescription": {
+                "quantity": 20,
+                "unit": "seconds",
+                "perSide": false
+              },
+              "resistance": "L",
+              "modification": "Entirely optional. Substitute 10 light-band Pallof presses per side if any shoulder concern; no power punches."
+            }
+          ]
+        }
+      ],
+      "notes": "Build controlled volume with moderate loads. Optional light bag work is coordination practice with a non-boxing substitute. Complete exercises in order and repeat only while technique stays controlled. Rest between exercises and rounds as needed; 60–120 seconds or longer is welcome for demanding sets. Do not maximize rounds or shorten rest to beat the timer."
+    },
+    {
+      "id": "w4-optional-lower",
+      "name": "Optional lower + stability · Week 4",
+      "category": "lower_body",
+      "programWeek": 4,
+      "suggestedDay": 5,
+      "isOptional": true,
+      "strengthDurationSeconds": 1800,
+      "warmUp": {
+        "durationSeconds": 240,
+        "exercises": [
+          {
+            "exerciseId": "march",
+            "prescription": {
+              "quantity": 40,
+              "unit": "seconds",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "ankle_rock",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hinge_drill",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hip_march",
+            "prescription": {
+              "quantity": 6,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "easy-lower",
+          "title": "Easy lower body",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "trx_squat",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "kickstand_rdl",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "glute_bridge",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "hip_march",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            }
+          ]
+        },
+        {
+          "id": "stability-core",
+          "title": "Stability + core",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "lateral_walk",
+              "prescription": {
+                "quantity": 8,
+                "unit": "steps",
+                "perSide": true
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "single_leg_balance",
+              "prescription": {
+                "quantity": 25,
+                "unit": "seconds",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "dead_bug",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "pallof",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            }
+          ]
+        }
+      ],
+      "notes": "Build controlled volume with moderate loads. Optional light bag work is coordination practice with a non-boxing substitute. Complete exercises in order and repeat only while technique stays controlled. Rest between exercises and rounds as needed; 60–120 seconds or longer is welcome for demanding sets. Do not maximize rounds or shorten rest to beat the timer. This is optional: skip it when fatigued, sore, or not recovered from the primary days."
+    },
+    {
+      "id": "w4-core",
+      "name": "Supplemental core · Week 4",
+      "category": "supplemental_core",
+      "programWeek": 4,
+      "suggestedDay": 3,
+      "isOptional": true,
+      "strengthDurationSeconds": 900,
+      "warmUp": {
+        "durationSeconds": 240,
+        "exercises": [
+          {
+            "exerciseId": "march",
+            "prescription": {
+              "quantity": 40,
+              "unit": "seconds",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "ankle_rock",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hinge_drill",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hip_march",
+            "prescription": {
+              "quantity": 6,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "supplemental-core",
+          "title": "Supplemental core",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "dead_bug",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "pallof",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "bird_dog",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "side_plank_knees",
+              "prescription": {
+                "quantity": 25,
+                "unit": "seconds",
+                "perSide": true
+              },
+              "resistance": "BW",
+              "modification": "Use heel taps if shoulder loading is uncomfortable."
+            }
+          ]
+        }
+      ],
+      "notes": "Build controlled volume with moderate loads. Optional light bag work is coordination practice with a non-boxing substitute. Complete exercises in order and repeat only while technique stays controlled. Rest between exercises and rounds as needed; 60–120 seconds or longer is welcome for demanding sets. Do not maximize rounds or shorten rest to beat the timer. This is optional: skip it when fatigued, sore, or not recovered from the primary days."
+    },
+    {
+      "id": "w5-upper",
+      "name": "Upper body · Week 5",
+      "category": "upper_body",
+      "programWeek": 5,
+      "suggestedDay": 1,
+      "isOptional": false,
+      "strengthDurationSeconds": 1800,
+      "warmUp": {
+        "durationSeconds": 240,
+        "exercises": [
+          {
+            "exerciseId": "march",
+            "prescription": {
+              "quantity": 40,
+              "unit": "seconds",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "shoulder_roll",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hinge_drill",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hip_march",
+            "prescription": {
+              "quantity": 6,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "push-pull",
+          "title": "Push + pull",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "floor_press",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "one_arm_row",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "H",
+              "modification": "H only after previous weeks are pain-free and controlled; otherwise M. Keep 1–2 reps in reserve."
+            },
+            {
+              "exerciseId": "hammer_curl",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "band_rotation",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            }
+          ]
+        },
+        {
+          "id": "arms-core",
+          "title": "Arms + core",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "trx_row",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M",
+              "modification": "Choose the strap angle that leaves 2–3 clean reps in reserve."
+            },
+            {
+              "exerciseId": "hammer_curl",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "dead_bug",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "suitcase_carry",
+              "prescription": {
+                "quantity": 30,
+                "unit": "steps",
+                "perSide": true
+              },
+              "resistance": "M"
+            }
+          ]
+        }
+      ],
+      "notes": "Selected rows/hinges/squats may use H resistance for lower reps only when technique and recovery are good. All shoulder-stability work stays light. Complete exercises in order and repeat only while technique stays controlled. Rest between exercises and rounds as needed; 60–120 seconds or longer is welcome for demanding sets. Do not maximize rounds or shorten rest to beat the timer."
+    },
+    {
+      "id": "w5-lower",
+      "name": "Lower body · Week 5",
+      "category": "lower_body",
+      "programWeek": 5,
+      "suggestedDay": 2,
+      "isOptional": false,
+      "strengthDurationSeconds": 1800,
+      "warmUp": {
+        "durationSeconds": 240,
+        "exercises": [
+          {
+            "exerciseId": "march",
+            "prescription": {
+              "quantity": 40,
+              "unit": "seconds",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "ankle_rock",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hinge_drill",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hip_march",
+            "prescription": {
+              "quantity": 6,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "squat-hinge",
+          "title": "Squat + hinge",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "bench_squat",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "H",
+              "modification": "H only after previous weeks are pain-free and controlled; otherwise M. Keep 1–2 reps in reserve."
+            },
+            {
+              "exerciseId": "rdl",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "H",
+              "modification": "H only after previous weeks are pain-free and controlled; otherwise M. Keep 1–2 reps in reserve."
+            },
+            {
+              "exerciseId": "calf_raise",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "dead_bug",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            }
+          ]
+        },
+        {
+          "id": "hips-balance",
+          "title": "Hips + balance",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "split_squat",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "glute_bridge",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "hip_march",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "single_leg_balance",
+              "prescription": {
+                "quantity": 30,
+                "unit": "seconds",
+                "perSide": true
+              },
+              "resistance": "BW"
+            }
+          ]
+        }
+      ],
+      "notes": "Selected rows/hinges/squats may use H resistance for lower reps only when technique and recovery are good. All shoulder-stability work stays light. Complete exercises in order and repeat only while technique stays controlled. Rest between exercises and rounds as needed; 60–120 seconds or longer is welcome for demanding sets. Do not maximize rounds or shorten rest to beat the timer."
+    },
+    {
+      "id": "w5-upper-core",
+      "name": "Upper body + core · Week 5",
+      "category": "upper_body",
+      "programWeek": 5,
+      "suggestedDay": 3,
+      "isOptional": false,
+      "strengthDurationSeconds": 1800,
+      "warmUp": {
+        "durationSeconds": 240,
+        "exercises": [
+          {
+            "exerciseId": "march",
+            "prescription": {
+              "quantity": 40,
+              "unit": "seconds",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "shoulder_roll",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hinge_drill",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hip_march",
+            "prescription": {
+              "quantity": 6,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "supported-strength",
+          "title": "Supported strength",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "floor_press",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "one_arm_row",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "curl",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "pallof",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            }
+          ]
+        },
+        {
+          "id": "trunk-carry",
+          "title": "Trunk + carry",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "trx_row",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "bird_dog",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "side_plank_knees",
+              "prescription": {
+                "quantity": 30,
+                "unit": "seconds",
+                "perSide": true
+              },
+              "resistance": "BW",
+              "modification": "Use dead bug instead if the supporting shoulder is uncomfortable."
+            },
+            {
+              "exerciseId": "farmer_carry",
+              "prescription": {
+                "quantity": 30,
+                "unit": "steps",
+                "perSide": false
+              },
+              "resistance": "M"
+            }
+          ]
+        }
+      ],
+      "notes": "Selected rows/hinges/squats may use H resistance for lower reps only when technique and recovery are good. All shoulder-stability work stays light. Complete exercises in order and repeat only while technique stays controlled. Rest between exercises and rounds as needed; 60–120 seconds or longer is welcome for demanding sets. Do not maximize rounds or shorten rest to beat the timer."
+    },
+    {
+      "id": "w5-full",
+      "name": "Full body · Week 5",
+      "category": "full_body",
+      "programWeek": 5,
+      "suggestedDay": 4,
+      "isOptional": false,
+      "strengthDurationSeconds": 3600,
+      "warmUp": {
+        "durationSeconds": 240,
+        "exercises": [
+          {
+            "exerciseId": "march",
+            "prescription": {
+              "quantity": 40,
+              "unit": "seconds",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "ankle_rock",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hinge_drill",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hip_march",
+            "prescription": {
+              "quantity": 6,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "foundations",
+          "title": "Foundations",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "bench_squat",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "H",
+              "modification": "H only after previous weeks are pain-free and controlled; otherwise M. Keep 1–2 reps in reserve."
+            },
+            {
+              "exerciseId": "floor_press",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "one_arm_row",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "H"
+            },
+            {
+              "exerciseId": "dead_bug",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            }
+          ]
+        },
+        {
+          "id": "hinge-stability",
+          "title": "Hinge + stability",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "rdl",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "H",
+              "modification": "H only after previous weeks are pain-free and controlled; otherwise M. Keep 1–2 reps in reserve."
+            },
+            {
+              "exerciseId": "hip_march",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "pallof",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "calf_raise",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "L"
+            }
+          ]
+        },
+        {
+          "id": "single-leg-pull",
+          "title": "Single leg + pull",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "split_squat",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "trx_row",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "lateral_walk",
+              "prescription": {
+                "quantity": 10,
+                "unit": "steps",
+                "perSide": true
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "bird_dog",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            }
+          ]
+        },
+        {
+          "id": "carry-core",
+          "title": "Carry + core",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "glute_bridge",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "suitcase_carry",
+              "prescription": {
+                "quantity": 30,
+                "unit": "steps",
+                "perSide": true
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "heel_tap",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "band_rotation",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            }
+          ]
+        }
+      ],
+      "notes": "Selected rows/hinges/squats may use H resistance for lower reps only when technique and recovery are good. All shoulder-stability work stays light. Complete exercises in order and repeat only while technique stays controlled. Rest between exercises and rounds as needed; 60–120 seconds or longer is welcome for demanding sets. Do not maximize rounds or shorten rest to beat the timer."
+    },
+    {
+      "id": "w5-optional-lower",
+      "name": "Optional lower + stability · Week 5",
+      "category": "lower_body",
+      "programWeek": 5,
+      "suggestedDay": 5,
+      "isOptional": true,
+      "strengthDurationSeconds": 1800,
+      "warmUp": {
+        "durationSeconds": 240,
+        "exercises": [
+          {
+            "exerciseId": "march",
+            "prescription": {
+              "quantity": 40,
+              "unit": "seconds",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "ankle_rock",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hinge_drill",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hip_march",
+            "prescription": {
+              "quantity": 6,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "easy-lower",
+          "title": "Easy lower body",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "trx_squat",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "kickstand_rdl",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "glute_bridge",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "hip_march",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            }
+          ]
+        },
+        {
+          "id": "stability-core",
+          "title": "Stability + core",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "lateral_walk",
+              "prescription": {
+                "quantity": 8,
+                "unit": "steps",
+                "perSide": true
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "single_leg_balance",
+              "prescription": {
+                "quantity": 30,
+                "unit": "seconds",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "dead_bug",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "pallof",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            }
+          ]
+        }
+      ],
+      "notes": "Selected rows/hinges/squats may use H resistance for lower reps only when technique and recovery are good. All shoulder-stability work stays light. Complete exercises in order and repeat only while technique stays controlled. Rest between exercises and rounds as needed; 60–120 seconds or longer is welcome for demanding sets. Do not maximize rounds or shorten rest to beat the timer. This is optional: skip it when fatigued, sore, or not recovered from the primary days."
+    },
+    {
+      "id": "w5-core",
+      "name": "Supplemental core · Week 5",
+      "category": "supplemental_core",
+      "programWeek": 5,
+      "suggestedDay": 3,
+      "isOptional": true,
+      "strengthDurationSeconds": 900,
+      "warmUp": {
+        "durationSeconds": 240,
+        "exercises": [
+          {
+            "exerciseId": "march",
+            "prescription": {
+              "quantity": 40,
+              "unit": "seconds",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "ankle_rock",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hinge_drill",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hip_march",
+            "prescription": {
+              "quantity": 6,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "supplemental-core",
+          "title": "Supplemental core",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "dead_bug",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "pallof",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "bird_dog",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "side_plank_knees",
+              "prescription": {
+                "quantity": 30,
+                "unit": "seconds",
+                "perSide": true
+              },
+              "resistance": "BW",
+              "modification": "Use heel taps if shoulder loading is uncomfortable."
+            }
+          ]
+        }
+      ],
+      "notes": "Selected rows/hinges/squats may use H resistance for lower reps only when technique and recovery are good. All shoulder-stability work stays light. Complete exercises in order and repeat only while technique stays controlled. Rest between exercises and rounds as needed; 60–120 seconds or longer is welcome for demanding sets. Do not maximize rounds or shorten rest to beat the timer. This is optional: skip it when fatigued, sore, or not recovered from the primary days."
+    },
+    {
+      "id": "w6-upper",
+      "name": "Upper body · Week 6",
+      "category": "upper_body",
+      "programWeek": 6,
+      "suggestedDay": 1,
+      "isOptional": false,
+      "strengthDurationSeconds": 1800,
+      "warmUp": {
+        "durationSeconds": 240,
+        "exercises": [
+          {
+            "exerciseId": "march",
+            "prescription": {
+              "quantity": 40,
+              "unit": "seconds",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "shoulder_roll",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hinge_drill",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hip_march",
+            "prescription": {
+              "quantity": 6,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "push-pull",
+          "title": "Push + pull",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "incline_press",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "chest_row",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "H",
+              "modification": "H only after previous weeks are pain-free and controlled; otherwise M. Keep 1–2 reps in reserve."
+            },
+            {
+              "exerciseId": "curl",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "band_rotation",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            }
+          ]
+        },
+        {
+          "id": "arms-core",
+          "title": "Arms + core",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "trx_row",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M",
+              "modification": "Choose the strap angle that leaves 2–3 clean reps in reserve."
+            },
+            {
+              "exerciseId": "hammer_curl",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "dead_bug",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "suitcase_carry",
+              "prescription": {
+                "quantity": 30,
+                "unit": "steps",
+                "perSide": true
+              },
+              "resistance": "M"
+            }
+          ]
+        }
+      ],
+      "notes": "Consolidate the main lifts and slightly extend comfortable carries/holds. Keep week-5 loads or reduce them; no max testing or training to failure. Complete exercises in order and repeat only while technique stays controlled. Rest between exercises and rounds as needed; 60–120 seconds or longer is welcome for demanding sets. Do not maximize rounds or shorten rest to beat the timer."
+    },
+    {
+      "id": "w6-lower",
+      "name": "Lower body · Week 6",
+      "category": "lower_body",
+      "programWeek": 6,
+      "suggestedDay": 2,
+      "isOptional": false,
+      "strengthDurationSeconds": 1800,
+      "warmUp": {
+        "durationSeconds": 240,
+        "exercises": [
+          {
+            "exerciseId": "march",
+            "prescription": {
+              "quantity": 40,
+              "unit": "seconds",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "ankle_rock",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hinge_drill",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hip_march",
+            "prescription": {
+              "quantity": 6,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "squat-hinge",
+          "title": "Squat + hinge",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "goblet_squat",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "H",
+              "modification": "H only after previous weeks are pain-free and controlled; otherwise M. Keep 1–2 reps in reserve."
+            },
+            {
+              "exerciseId": "rdl",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "H",
+              "modification": "H only after previous weeks are pain-free and controlled; otherwise M. Keep 1–2 reps in reserve."
+            },
+            {
+              "exerciseId": "calf_raise",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "dead_bug",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            }
+          ]
+        },
+        {
+          "id": "hips-balance",
+          "title": "Hips + balance",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "split_squat",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "glute_bridge",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "hip_march",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "single_leg_balance",
+              "prescription": {
+                "quantity": 30,
+                "unit": "seconds",
+                "perSide": true
+              },
+              "resistance": "BW"
+            }
+          ]
+        }
+      ],
+      "notes": "Consolidate the main lifts and slightly extend comfortable carries/holds. Keep week-5 loads or reduce them; no max testing or training to failure. Complete exercises in order and repeat only while technique stays controlled. Rest between exercises and rounds as needed; 60–120 seconds or longer is welcome for demanding sets. Do not maximize rounds or shorten rest to beat the timer."
+    },
+    {
+      "id": "w6-upper-core",
+      "name": "Upper body + core · Week 6",
+      "category": "upper_body",
+      "programWeek": 6,
+      "suggestedDay": 3,
+      "isOptional": false,
+      "strengthDurationSeconds": 1800,
+      "warmUp": {
+        "durationSeconds": 240,
+        "exercises": [
+          {
+            "exerciseId": "march",
+            "prescription": {
+              "quantity": 40,
+              "unit": "seconds",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "shoulder_roll",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hinge_drill",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hip_march",
+            "prescription": {
+              "quantity": 6,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "supported-strength",
+          "title": "Supported strength",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "floor_press",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "one_arm_row",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "curl",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "pallof",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            }
+          ]
+        },
+        {
+          "id": "trunk-carry",
+          "title": "Trunk + carry",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "trx_row",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "bird_dog",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "side_plank_knees",
+              "prescription": {
+                "quantity": 30,
+                "unit": "seconds",
+                "perSide": true
+              },
+              "resistance": "BW",
+              "modification": "Use dead bug instead if the supporting shoulder is uncomfortable."
+            },
+            {
+              "exerciseId": "farmer_carry",
+              "prescription": {
+                "quantity": 30,
+                "unit": "steps",
+                "perSide": false
+              },
+              "resistance": "M"
+            }
+          ]
+        }
+      ],
+      "notes": "Consolidate the main lifts and slightly extend comfortable carries/holds. Keep week-5 loads or reduce them; no max testing or training to failure. Complete exercises in order and repeat only while technique stays controlled. Rest between exercises and rounds as needed; 60–120 seconds or longer is welcome for demanding sets. Do not maximize rounds or shorten rest to beat the timer."
+    },
+    {
+      "id": "w6-full",
+      "name": "Full body · Week 6",
+      "category": "full_body",
+      "programWeek": 6,
+      "suggestedDay": 4,
+      "isOptional": false,
+      "strengthDurationSeconds": 3600,
+      "warmUp": {
+        "durationSeconds": 240,
+        "exercises": [
+          {
+            "exerciseId": "march",
+            "prescription": {
+              "quantity": 40,
+              "unit": "seconds",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "ankle_rock",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hinge_drill",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hip_march",
+            "prescription": {
+              "quantity": 6,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "foundations",
+          "title": "Foundations",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "goblet_squat",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "H",
+              "modification": "H only after previous weeks are pain-free and controlled; otherwise M. Keep 1–2 reps in reserve."
+            },
+            {
+              "exerciseId": "floor_press",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "one_arm_row",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "H"
+            },
+            {
+              "exerciseId": "dead_bug",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            }
+          ]
+        },
+        {
+          "id": "hinge-stability",
+          "title": "Hinge + stability",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "rdl",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "H",
+              "modification": "H only after previous weeks are pain-free and controlled; otherwise M. Keep 1–2 reps in reserve."
+            },
+            {
+              "exerciseId": "hip_march",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "pallof",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "calf_raise",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "L"
+            }
+          ]
+        },
+        {
+          "id": "single-leg-pull",
+          "title": "Single leg + pull",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "split_squat",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "trx_row",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "lateral_walk",
+              "prescription": {
+                "quantity": 10,
+                "unit": "steps",
+                "perSide": true
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "bird_dog",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            }
+          ]
+        },
+        {
+          "id": "carry-core",
+          "title": "Carry + core",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "glute_bridge",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "suitcase_carry",
+              "prescription": {
+                "quantity": 30,
+                "unit": "steps",
+                "perSide": true
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "heel_tap",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "light_bag",
+              "prescription": {
+                "quantity": 20,
+                "unit": "seconds",
+                "perSide": false
+              },
+              "resistance": "L",
+              "modification": "Entirely optional. Substitute 10 light-band Pallof presses per side if any shoulder concern; no power punches."
+            }
+          ]
+        }
+      ],
+      "notes": "Consolidate the main lifts and slightly extend comfortable carries/holds. Keep week-5 loads or reduce them; no max testing or training to failure. Complete exercises in order and repeat only while technique stays controlled. Rest between exercises and rounds as needed; 60–120 seconds or longer is welcome for demanding sets. Do not maximize rounds or shorten rest to beat the timer."
+    },
+    {
+      "id": "w6-optional-lower",
+      "name": "Optional lower + stability · Week 6",
+      "category": "lower_body",
+      "programWeek": 6,
+      "suggestedDay": 5,
+      "isOptional": true,
+      "strengthDurationSeconds": 1800,
+      "warmUp": {
+        "durationSeconds": 240,
+        "exercises": [
+          {
+            "exerciseId": "march",
+            "prescription": {
+              "quantity": 40,
+              "unit": "seconds",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "ankle_rock",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hinge_drill",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hip_march",
+            "prescription": {
+              "quantity": 6,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "easy-lower",
+          "title": "Easy lower body",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "trx_squat",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "kickstand_rdl",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "glute_bridge",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "hip_march",
+              "prescription": {
+                "quantity": 8,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            }
+          ]
+        },
+        {
+          "id": "stability-core",
+          "title": "Stability + core",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "lateral_walk",
+              "prescription": {
+                "quantity": 8,
+                "unit": "steps",
+                "perSide": true
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "single_leg_balance",
+              "prescription": {
+                "quantity": 30,
+                "unit": "seconds",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "dead_bug",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "pallof",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            }
+          ]
+        }
+      ],
+      "notes": "Consolidate the main lifts and slightly extend comfortable carries/holds. Keep week-5 loads or reduce them; no max testing or training to failure. Complete exercises in order and repeat only while technique stays controlled. Rest between exercises and rounds as needed; 60–120 seconds or longer is welcome for demanding sets. Do not maximize rounds or shorten rest to beat the timer. This is optional: skip it when fatigued, sore, or not recovered from the primary days."
+    },
+    {
+      "id": "w6-core",
+      "name": "Supplemental core · Week 6",
+      "category": "supplemental_core",
+      "programWeek": 6,
+      "suggestedDay": 3,
+      "isOptional": true,
+      "strengthDurationSeconds": 900,
+      "warmUp": {
+        "durationSeconds": 240,
+        "exercises": [
+          {
+            "exerciseId": "march",
+            "prescription": {
+              "quantity": 40,
+              "unit": "seconds",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "ankle_rock",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hinge_drill",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hip_march",
+            "prescription": {
+              "quantity": 6,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "supplemental-core",
+          "title": "Supplemental core",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "dead_bug",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "pallof",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            },
+            {
+              "exerciseId": "bird_dog",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "side_plank_knees",
+              "prescription": {
+                "quantity": 30,
+                "unit": "seconds",
+                "perSide": true
+              },
+              "resistance": "BW",
+              "modification": "Use heel taps if shoulder loading is uncomfortable."
+            }
+          ]
+        }
+      ],
+      "notes": "Consolidate the main lifts and slightly extend comfortable carries/holds. Keep week-5 loads or reduce them; no max testing or training to failure. Complete exercises in order and repeat only while technique stays controlled. Rest between exercises and rounds as needed; 60–120 seconds or longer is welcome for demanding sets. Do not maximize rounds or shorten rest to beat the timer. This is optional: skip it when fatigued, sore, or not recovered from the primary days."
+    }
+  ]
+}

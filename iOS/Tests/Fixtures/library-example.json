@@ -1,0 +1,529 @@
+{
+  "schemaVersion": 1,
+  "program": {
+    "id": "format-example-v1",
+    "name": "JSON format example",
+    "weeks": 6,
+    "isExample": true,
+    "notes": "A small subset demonstrating schema v1. It is not a complete six-week program."
+  },
+  "exercises": [
+    {
+      "id": "march",
+      "name": "Easy march",
+      "equipment": [
+        "bodyweight"
+      ],
+      "primaryMuscles": [
+        "Hip flexors",
+        "Calves"
+      ],
+      "movement": "mobility",
+      "description": "A gentle standing warm-up.",
+      "instructions": [
+        "Stand tall near a stable support.",
+        "March slowly, alternating legs.",
+        "Let your arms move comfortably."
+      ],
+      "formCues": [
+        "Easy pace; relaxed breathing."
+      ],
+      "safety": [
+        "Stop or switch to a pain-free alternative if symptoms appear; do not force the range."
+      ],
+      "alternativeIds": []
+    },
+    {
+      "id": "shoulder_roll",
+      "name": "Gentle shoulder rolls",
+      "equipment": [
+        "bodyweight"
+      ],
+      "primaryMuscles": [
+        "Upper back"
+      ],
+      "movement": "mobility",
+      "description": "Small comfortable shoulder circles.",
+      "instructions": [
+        "Stand comfortably.",
+        "Roll shoulders slowly back and down.",
+        "Use small circles without lifting the arms out to the sides."
+      ],
+      "formCues": [
+        "Keep your neck relaxed."
+      ],
+      "safety": [
+        "Skip if rolling causes shoulder pain."
+      ],
+      "alternativeIds": []
+    },
+    {
+      "id": "hinge_drill",
+      "name": "Unloaded hip hinge",
+      "equipment": [
+        "bodyweight"
+      ],
+      "primaryMuscles": [
+        "Glutes",
+        "Hamstrings"
+      ],
+      "movement": "mobility",
+      "description": "Practice the hinge before lifting.",
+      "instructions": [
+        "Stand with feet hip-width apart and knees soft.",
+        "Send hips back while keeping your spine comfortably neutral.",
+        "Stand tall by driving through your feet."
+      ],
+      "formCues": [
+        "Move at the hips, not by rounding the back."
+      ],
+      "safety": [
+        "Stop or switch to a pain-free alternative if symptoms appear; do not force the range."
+      ],
+      "alternativeIds": [
+        "glute_bridge"
+      ]
+    },
+    {
+      "id": "hip_march",
+      "name": "Supported hip-flexor march",
+      "equipment": [
+        "bodyweight"
+      ],
+      "primaryMuscles": [
+        "Hip flexors",
+        "Abdominals"
+      ],
+      "movement": "balance",
+      "description": "A controlled knee lift for hip strength and balance.",
+      "instructions": [
+        "Hold a stable support lightly.",
+        "Lift one knee toward hip height, only as high as comfortable.",
+        "Pause briefly, lower slowly and switch sides."
+      ],
+      "formCues": [
+        "Stay upright; avoid leaning back."
+      ],
+      "safety": [
+        "Stop or switch to a pain-free alternative if symptoms appear; do not force the range."
+      ],
+      "alternativeIds": [
+        "march"
+      ]
+    },
+    {
+      "id": "floor_press",
+      "name": "DB neutral-grip floor press",
+      "equipment": [
+        "dumbbells"
+      ],
+      "primaryMuscles": [
+        "Chest",
+        "Triceps"
+      ],
+      "movement": "push",
+      "description": "A neutral-grip press with floor-limited depth.",
+      "instructions": [
+        "Lie on your back with knees bent and dumbbells held with palms facing.",
+        "Keep elbows about 30–45 degrees from the torso and lower until upper arms gently meet the floor.",
+        "Press up smoothly without shrugging."
+      ],
+      "formCues": [
+        "Wrists stacked; controlled descent."
+      ],
+      "safety": [
+        "Use a manageable load and a safe way to get into position.",
+        "Stop or switch to a pain-free alternative if symptoms appear; do not force the range."
+      ],
+      "alternativeIds": [
+        "wall_pushup"
+      ]
+    },
+    {
+      "id": "wall_pushup",
+      "name": "Wall push-up",
+      "equipment": [
+        "bodyweight"
+      ],
+      "primaryMuscles": [
+        "Chest",
+        "Triceps"
+      ],
+      "movement": "push",
+      "description": "A supported, adjustable pushing exercise.",
+      "instructions": [
+        "Place hands on a solid wall around chest height.",
+        "Step back to a comfortable angle.",
+        "Bend the elbows to bring your body toward the wall, then push away."
+      ],
+      "formCues": [
+        "Keep the body in one line."
+      ],
+      "safety": [
+        "Move closer to the wall to reduce effort; stop for shoulder pain."
+      ],
+      "alternativeIds": [
+        "floor_press"
+      ]
+    },
+    {
+      "id": "one_arm_row",
+      "name": "Single-arm DB row",
+      "equipment": [
+        "dumbbells",
+        "bench"
+      ],
+      "primaryMuscles": [
+        "Upper back",
+        "Lats"
+      ],
+      "movement": "pull",
+      "description": "A supported row with one dumbbell.",
+      "instructions": [
+        "Support one hand on a stable bench, with feet grounded.",
+        "Let the other arm hang, then draw the dumbbell toward the hip.",
+        "Lower slowly and change sides after the prescribed reps."
+      ],
+      "formCues": [
+        "Keep the torso still; do not yank or shrug."
+      ],
+      "safety": [
+        "Stop or switch to a pain-free alternative if symptoms appear; do not force the range."
+      ],
+      "alternativeIds": [
+        "trx_row"
+      ]
+    },
+    {
+      "id": "trx_row",
+      "name": "TRX row",
+      "equipment": [
+        "trx"
+      ],
+      "primaryMuscles": [
+        "Upper back",
+        "Lats"
+      ],
+      "movement": "pull",
+      "description": "Adjust row difficulty with body angle.",
+      "instructions": [
+        "Check the rated TRX anchor and straps before loading.",
+        "Hold handles, lean back slightly with body aligned, and straighten arms.",
+        "Pull the chest toward the handles, then lower slowly."
+      ],
+      "formCues": [
+        "Stand more upright to reduce resistance."
+      ],
+      "safety": [
+        "Only use a secure, properly installed anchor.",
+        "Stop or switch to a pain-free alternative if symptoms appear; do not force the range."
+      ],
+      "alternativeIds": [
+        "one_arm_row"
+      ]
+    },
+    {
+      "id": "hammer_curl",
+      "name": "DB hammer curl",
+      "equipment": [
+        "dumbbells"
+      ],
+      "primaryMuscles": [
+        "Biceps",
+        "Forearms"
+      ],
+      "movement": "pull",
+      "description": "A neutral-grip elbow curl.",
+      "instructions": [
+        "Stand tall with dumbbells beside you and palms facing in.",
+        "Keep elbows near your ribs and curl smoothly.",
+        "Lower slowly without swinging."
+      ],
+      "formCues": [
+        "Keep shoulders relaxed."
+      ],
+      "safety": [
+        "Stop or switch to a pain-free alternative if symptoms appear; do not force the range."
+      ],
+      "alternativeIds": []
+    },
+    {
+      "id": "band_rotation",
+      "name": "Band external rotation",
+      "equipment": [
+        "resistance_band"
+      ],
+      "primaryMuscles": [
+        "Rotator cuff"
+      ],
+      "movement": "pull",
+      "description": "Light shoulder rotation with elbow by the ribs.",
+      "instructions": [
+        "Use a very light band anchored securely around elbow height.",
+        "Keep elbow bent at 90 degrees and gently against your side.",
+        "Rotate the forearm outward a small comfortable distance; return slowly."
+      ],
+      "formCues": [
+        "Keep the shoulder down and the torso still."
+      ],
+      "safety": [
+        "Use light resistance only. Skip if it provokes shoulder symptoms.",
+        "Check the band and anchor before use."
+      ],
+      "alternativeIds": [
+        "shoulder_roll"
+      ]
+    },
+    {
+      "id": "glute_bridge",
+      "name": "Glute bridge",
+      "equipment": [
+        "bodyweight"
+      ],
+      "primaryMuscles": [
+        "Glutes",
+        "Hamstrings"
+      ],
+      "movement": "hinge",
+      "description": "A floor-based hip extension exercise.",
+      "instructions": [
+        "Lie on your back with knees bent and feet flat.",
+        "Gently brace, then lift hips by squeezing the glutes.",
+        "Pause briefly and lower under control."
+      ],
+      "formCues": [
+        "Stop at a straight line from shoulders to knees; avoid arching."
+      ],
+      "safety": [
+        "Stop if you feel back pain or cramping that does not settle."
+      ],
+      "alternativeIds": [
+        "hinge_drill"
+      ]
+    },
+    {
+      "id": "dead_bug",
+      "name": "Dead bug",
+      "equipment": [
+        "bodyweight"
+      ],
+      "primaryMuscles": [
+        "Abdominals"
+      ],
+      "movement": "core",
+      "description": "Alternate limb movement while keeping the trunk steady.",
+      "instructions": [
+        "Lie on your back with hips and knees bent and arms comfortable.",
+        "Gently brace and slowly reach one heel away, adding the opposite arm only if comfortable.",
+        "Return and alternate sides."
+      ],
+      "formCues": [
+        "Keep ribs controlled; use a smaller reach if the back arches."
+      ],
+      "safety": [
+        "Keep arms by the sides if lifting them bothers the shoulder.",
+        "Stop or switch to a pain-free alternative if symptoms appear; do not force the range."
+      ],
+      "alternativeIds": [
+        "heel_tap"
+      ]
+    },
+    {
+      "id": "heel_tap",
+      "name": "Supine heel tap",
+      "equipment": [
+        "bodyweight"
+      ],
+      "primaryMuscles": [
+        "Abdominals",
+        "Hip flexors"
+      ],
+      "movement": "core",
+      "description": "A smaller-range alternative to the dead bug.",
+      "instructions": [
+        "Lie on your back with knees bent above the hips.",
+        "Gently brace and lower one heel toward the floor.",
+        "Return and alternate without arching the back."
+      ],
+      "formCues": [
+        "Use a shorter range if needed."
+      ],
+      "safety": [
+        "Stop or switch to a pain-free alternative if symptoms appear; do not force the range."
+      ],
+      "alternativeIds": [
+        "dead_bug"
+      ]
+    },
+    {
+      "id": "suitcase_carry",
+      "name": "DB suitcase carry",
+      "equipment": [
+        "dumbbells"
+      ],
+      "primaryMuscles": [
+        "Obliques",
+        "Grip",
+        "Hip stabilizers"
+      ],
+      "movement": "carry",
+      "description": "Carry one dumbbell while staying upright.",
+      "instructions": [
+        "Pick up one manageable dumbbell safely.",
+        "Walk slowly through a clear, level space without leaning.",
+        "Set it down safely and change hands."
+      ],
+      "formCues": [
+        "Use short controlled steps and breathe."
+      ],
+      "safety": [
+        "Do not carry through shoulder pain or across obstacles."
+      ],
+      "alternativeIds": [
+        "hip_march"
+      ]
+    }
+  ],
+  "workouts": [
+    {
+      "id": "w1-upper",
+      "name": "Upper body · Week 1",
+      "category": "upper_body",
+      "programWeek": 1,
+      "suggestedDay": 1,
+      "isOptional": false,
+      "strengthDurationSeconds": 1800,
+      "warmUp": {
+        "durationSeconds": 240,
+        "exercises": [
+          {
+            "exerciseId": "march",
+            "prescription": {
+              "quantity": 40,
+              "unit": "seconds",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "shoulder_roll",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hinge_drill",
+            "prescription": {
+              "quantity": 8,
+              "unit": "reps",
+              "perSide": false
+            },
+            "resistance": "BW"
+          },
+          {
+            "exerciseId": "hip_march",
+            "prescription": {
+              "quantity": 6,
+              "unit": "reps",
+              "perSide": true
+            },
+            "resistance": "BW"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "push-pull",
+          "title": "Push + pull",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "floor_press",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "one_arm_row",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "hammer_curl",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "band_rotation",
+              "prescription": {
+                "quantity": 12,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "L"
+            }
+          ]
+        },
+        {
+          "id": "arms-core",
+          "title": "Arms + core",
+          "durationSeconds": 900,
+          "exercises": [
+            {
+              "exerciseId": "trx_row",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M",
+              "modification": "Choose the strap angle that leaves 2–3 clean reps in reserve."
+            },
+            {
+              "exerciseId": "hammer_curl",
+              "prescription": {
+                "quantity": 10,
+                "unit": "reps",
+                "perSide": false
+              },
+              "resistance": "M"
+            },
+            {
+              "exerciseId": "dead_bug",
+              "prescription": {
+                "quantity": 6,
+                "unit": "reps",
+                "perSide": true
+              },
+              "resistance": "BW"
+            },
+            {
+              "exerciseId": "suitcase_carry",
+              "prescription": {
+                "quantity": 20,
+                "unit": "steps",
+                "perSide": true
+              },
+              "resistance": "M"
+            }
+          ]
+        }
+      ],
+      "notes": "Establish comfortable technique and baseline loads. Use L/M resistance; leave the prescribed reserve on every set. Complete exercises in order and repeat only while technique stays controlled. Rest between exercises and rounds as needed; 60–120 seconds or longer is welcome for demanding sets. Do not maximize rounds or shorten rest to beat the timer."
+    }
+  ]
+}

@@ -28,34 +28,13 @@ public struct HeartMeasurement: Equatable {
         return Self(bpm: bpm, contact: b[0] & 4 == 0 ? nil : b[0] & 2 != 0)
     }
 }
-public struct Block: Identifiable {
-    public let title: String
-    public let lines: [String]
-    public var id: String { title }
-}
-public struct Workout: Identifiable {
-    public let name: String
-    public let blocks: [Block]
-    public var id: String { name }
-    public static let samples: [Workout] = [
-        Workout(name: "Upper body", blocks: [
-            Block(title: "Push + pull", lines: ["10 dumbbell floor presses", "12 bent-over rows", "8 shoulder presses", "Repeat at your own pace"]),
-            Block(title: "Arms + core", lines: ["12 biceps curls", "12 triceps extensions", "10 dead bugs / side", "Rest as needed · repeat"]),
-            Block(title: "Upper finisher", lines: ["8 incline push-ups", "12 reverse flyes", "30 sec plank", "Controlled reps · repeat"])]),
-        Workout(name: "Lower body", blocks: [
-            Block(title: "Squat + hinge", lines: ["12 goblet squats", "10 Romanian deadlifts", "12 calf raises", "Rest as needed · repeat"]),
-            Block(title: "Single leg + core", lines: ["8 reverse lunges / side", "12 glute bridges", "10 bird dogs / side", "Controlled reps · repeat"]),
-            Block(title: "Lower finisher", lines: ["10 step-ups / side", "12 sumo squats", "30 sec side plank / side", "Rest as needed · repeat"])]),
-        Workout(name: "Full body", blocks: [
-            Block(title: "Full body A", lines: ["10 goblet squats", "10 floor presses", "12 bent-over rows", "Rest as needed · repeat"]),
-            Block(title: "Full body B", lines: ["10 Romanian deadlifts", "8 shoulder presses", "10 dead bugs / side", "Controlled reps · repeat"]),
-            Block(title: "Full body finisher", lines: ["8 reverse lunges / side", "8 incline push-ups", "30 sec plank", "Rest as needed · repeat"])])
-    ]
-}
 public struct Session: Codable, Identifiable {
     public var id = UUID()
     public var started = Date()
     public var workout: String
+    public var workoutId: String?
+    public var programId: String?
+    public var programWeek: Int?
     public var zones: Zones
     public var weightKG: Double
     public var elapsed: Double = 0
@@ -100,7 +79,7 @@ public struct BoardClock {
 public enum SessionCSV {
     static func cell(_ s: String) -> String { "\"" + s.replacingOccurrences(of: "\"", with: "\"\"") + "\"" }
     public static func export(_ sessions: [Session]) -> String {
-        let header = "id,started_utc,workout,elapsed_seconds,strength_seconds,run_seconds,bike_seconds,average_hr,peak_hr,hr_measured_seconds,hr_missing_seconds,below_gray_seconds,gray_seconds,blue_seconds,green_seconds,orange_seconds,red_seconds,seconds_at_159_plus,zone_points,estimated_kcal,weight_kg,zone_lower_bounds,max_hr,interrupted"
+        let header = "id,started_utc,workout,elapsed_seconds,strength_seconds,run_seconds,bike_seconds,average_hr,peak_hr,hr_measured_seconds,hr_missing_seconds,below_gray_seconds,gray_seconds,blue_seconds,green_seconds,orange_seconds,red_seconds,seconds_at_159_plus,zone_points,estimated_kcal,weight_kg,zone_lower_bounds,max_hr,interrupted,workout_id,program_id,program_week"
         let iso = ISO8601DateFormatter()
         var rows = [header]
         for s in sessions {
@@ -112,6 +91,7 @@ public enum SessionCSV {
             values.append(contentsOf: [String(s.highSeconds), String(s.points), String(s.estimatedCalories), String(s.weightKG)])
             values.append(s.zones.starts.map { String($0) }.joined(separator: ";"))
             values.append(contentsOf: [String(s.zones.maxHR), String(s.interrupted)])
+            values.append(contentsOf: [s.workoutId ?? "", s.programId ?? "", s.programWeek.map { String($0) } ?? ""])
             rows.append(values.map(cell).joined(separator: ","))
         }
         return rows.joined(separator: "\r\n") + "\r\n"
