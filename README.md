@@ -2,6 +2,8 @@
 
 ## Native iPhone prototype
 
+Version 0.4 separates the strength board controls from continuous session tracking. Start the session for Bike/Run/Strength, then explicitly Start strength when ready. Pause strength keeps the session running; switching to Bike/Run pauses strength and requires an explicit resume. See [timer fix notes](TIMER-UPDATE.md).
+
 Version 0.3 adds offline position pictures for every exercise, with enlarged viewing, pinch zoom and pan. See [picture update notes and provenance](PICTURE-UPDATE.md).
 
 Version 0.2 adds a bundled six-week strength program: 36 workouts, 32 reusable exercise records, week/category selection, tappable instructions, a separate warm-up stage, validated JSON import/export and previous-library restore. See [the exact JSON schema and library guide](library/README.md) and [version 0.2 build/test results and package](LIBRARY-UPDATE.md). New workout data can be imported through Files without rebuilding the app.
@@ -16,7 +18,7 @@ On a Mac with Xcode and XcodeGen: `cd iOS && xcodegen generate`, then open `Home
 
 Native features: whiteboard with black Chalkboard SE lettering; 30-minute upper/lower, 60-minute full-body and optional 15-minute core workouts, all with separate four-minute warm-ups; independent continuous session tracking across strength/run/bike; pause/resume; transition chime; adjustable zones/max HR; default zones 95–114 gray, 115–133 blue, 134–158 green, 159–173 orange, 174+ red, max 189; one Zone Point per accumulated minute at 159+; activity MET calorie estimates; local summary/history and Share CSV.
 
-HR samples expire after five seconds. Invalid readings, poor skin contact and disconnected time earn no points. Below-gray HR and missing HR are separate in summaries. Zone/weight settings are frozen per session. Switching activity does not reset either clock. Skipping a block changes only the board. After all blocks, session tracking continues until Finish. Pausing stops both clocks; leaving the foreground pauses automatically. Interrupted sessions recover into History from the last five-second checkpoint, without counting time while closed.
+HR samples expire after five seconds. Invalid readings, poor skin contact and disconnected time earn no points. Below-gray HR and missing HR are separate in summaries. Zone/weight settings are frozen per session. Switching activity does not reset either clock. Skipping a block changes only the board. After all blocks, session tracking continues until Finish. Pause strength stops only the board. Pause session stops all tracking; leaving the foreground pauses the session automatically. Starting a session never starts the strength board. Interrupted sessions recover into History from the last five-second checkpoint, without counting time while closed.
 
 No analytics, remote account, HealthKit access, backend, subscription, or paid build service is configured. History is stored only in the app's iPhone storage; export before uninstalling.
 
