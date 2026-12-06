@@ -50,12 +50,16 @@ final class GymModel: ObservableObject {
             do { let saved = try WorkoutLibrary.decode(Data(contentsOf: libraryURL)); library = saved; workout = saved.workouts[0] }
             catch { notice = "Saved library could not be read. Showing the bundled library; saved file was kept. \(error.localizedDescription)" }
         }
+        if let selectedId = defaults.string(forKey: "selectedWorkoutId"), let selected = library.workouts.first(where: { $0.id == selectedId }) { workout = selected }
         if let d = defaults.data(forKey: "zones"), let z = try? JSONDecoder().decode(Zones.self, from: d), z.valid { zones = z }
         let w = defaults.double(forKey: "weightKG"); if (20...300).contains(w) { weightKG = w }
         hr.onChange = { [weak self] in self?.tick() }
         timer = Timer.publish(every: 0.25, on: .main, in: .common).autoconnect().sink { [weak self] _ in self?.tick() }
     }
-    func choose(_ w: LibraryWorkout) { guard session == nil else { return }; workout = w; board = BoardClock() }
+    func choose(_ w: LibraryWorkout) {
+        guard session == nil else { return }; workout = w; board = BoardClock()
+        defaults.set(w.id, forKey: "selectedWorkoutId")
+    }
     var boardItems: [ExerciseItem] { board.isWarmUp(workout) ? workout.warmUp.exercises : workout.blocks[board.index(workout)].exercises }
     func readLibrary(at url: URL) throws -> WorkoutLibrary {
         let access = url.startAccessingSecurityScopedResource(); defer { if access { url.stopAccessingSecurityScopedResource() } }
@@ -70,6 +74,7 @@ final class GymModel: ObservableObject {
         try encoder.encode(library).write(to: directory.appendingPathComponent("library.previous.json"), options: .atomic)
         try encoder.encode(value).write(to: libraryURL, options: .atomic)
         library = value; workout = value.workouts[0]; board = BoardClock()
+        defaults.set(workout.id, forKey: "selectedWorkoutId")
         notice = "Imported \(value.workouts.count) workouts. Previous library saved locally; history is unchanged."
     }
     func libraryExport() throws -> URL {
