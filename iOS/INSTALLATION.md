@@ -4,12 +4,21 @@ Prepared December 6, 2026. No Apple developer membership is assumed. No payment 
 
 | Route | Cost | Requirements / blocker |
 | --- | --- | --- |
+| Windows personal signing | No paid Apple membership; third-party tool required | GitHub's Mac runner builds the device IPA. Sideloadly on Windows signs/installs it using your free Apple Account. Seven-day renewal and device trust/Developer Mode apply. This route is documented by the tool vendor but **not verified on your phone**. |
 | Free personal iPhone testing | $0 Apple membership fee | Access to a Mac with compatible Xcode, an Apple Account, iPhone trust/Developer Mode and automatic signing. Free provisioning expires after 7 days; rebuild/reinstall periodically. Windows alone cannot provide this Xcode route. |
 | TestFlight | Apple Developer Program: US $99 per year (local pricing/tax may differ) | Developer enrollment, signed iOS builds using Mac/Xcode or a suitable cloud Mac service, App Store Connect setup. TestFlight builds expire after 90 days; external testing may require beta review. No signed build or invitation exists yet. |
 | Paid cloud Mac/build provider | Provider-dependent, not selected or purchased | Does not remove Apple signing/enrollment requirements for TestFlight. Needs a concrete quote and approval before use. |
 | Existing Safari home-screen web app | No Apple membership | Can preview the old workout interface, but is not the native BLE app and does not satisfy the chest strap requirement. |
 
-Recommended first device test: borrow/use a Mac if available and use the free Personal Team. If Mac access is impractical and convenient ongoing installation is the priority, decide whether the annual Apple membership and a build route are worth it **after** the unsigned prototype compiles. Do not buy a service on the assumption that a GitHub download will install directly on an iPhone. Simulator artifacts cannot be installed on an iPhone; an unsigned IPA would not solve signing either.
+Recommended first device test on Windows: evaluate the personal-signing route below before buying anything. If you prefer Apple's own development tools, borrow/use a Mac with a free Personal Team. Convenient ongoing TestFlight installation requires the annual Apple membership and a signed build route. A GitHub download does not install directly on an iPhone. Simulator artifacts cannot be installed on an iPhone; the device IPA still requires personal signing.
+
+## Windows route to evaluate first
+
+The `Unsigned iPhone package for personal signing` workflow produces a **device** IPA. Download its artifact from GitHub Actions and extract `HomeGym-unsigned.ipa`. The standard Mac runner is free for this public repository; no paid build service was selected.
+
+Sideloadly's official documentation supports Windows and free Apple Accounts, with seven-day renewal. Install only from its official site and follow its current Windows prerequisites. Connect/unlock/trust the iPhone by USB, choose the IPA, and perform personal signing yourself. Enable Developer Mode and trust your developer profile if prompted. Keep the same account and app identifier when renewing; export history first. No jailbreak is needed for the documented route.
+
+This requires trusting a third-party signing tool with Apple authentication; do not send credentials here or store them in GitHub. Account authentication, current iOS compatibility and BLE operation remain unverified. A packaging success is not an installation success. The Windows computer is needed for installation/renewal, not in the gym during workouts. If authentication fails, stop and assess the exact error before buying a membership or service.
 
 ## Build on a Mac
 
@@ -36,5 +45,8 @@ TV aspect ratio may leave borders. Chime volume/routing, network latency and rot
 - iPhone mirroring instructions: https://support.apple.com/guide/iphone/stream-video-and-audio-from-your-iphone-iphd668e80e6/ios
 - Core Bluetooth: https://developer.apple.com/documentation/corebluetooth
 - Heart Rate Service packet specification: https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/HRS_v1.0/out/en/index-en.html
+- Sideloadly Windows and free-account installation: https://sideloadly.io/
+- Sideloadly renewal limits and prerequisites: https://sideloadly.io/faq
+- GitHub standard public-repository runner costs: https://docs.github.com/en/actions/concepts/billing-and-usage
 
 These are deployment constraints, not evidence of a successful install. Account eligibility, iPhone/iOS version, strap model and TV model are still unverified.

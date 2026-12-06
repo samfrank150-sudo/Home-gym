@@ -1,0 +1,37 @@
+name: Unsigned iPhone package for personal signing
+on:
+  push:
+    paths: ['iOS/Sources/**', 'iOS/project.yml', '.github/workflows/iphone-package.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate native project
+        working-directory: iOS
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Compile for a real iPhone without signing
+        working-directory: iOS
+        run: xcodebuild -project HomeGym.xcodeproj -scheme HomeGym -sdk iphoneos -destination 'generic/platform=iOS' -configuration Release -derivedDataPath device-build CODE_SIGNING_ALLOWED=NO build
+      - name: Package IPA for user-controlled personal signing
+        working-directory: iOS
+        run: |
+          mkdir -p package/Payload
+          cp -R device-build/Build/Products/Release-iphoneos/HomeGym.app package/Payload/
+          cd package
+          zip -qry HomeGym-unsigned.ipa Payload
+          shasum -a 256 HomeGym-unsigned.ipa > SHA256.txt
+          unzip -t HomeGym-unsigned.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HomeGym-unsigned-iPhone-IPA-requires-personal-signing
+          retention-days: 7
+          path: |
+            iOS/package/HomeGym-unsigned.ipa
+            iOS/package/SHA256.txt
