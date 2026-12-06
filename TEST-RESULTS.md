@@ -20,7 +20,7 @@ Verified in [unsigned iPhone packaging run](https://github.com/samfrank150-sudo/
 - Download artifact: [HomeGym unsigned iPhone IPA](https://github.com/samfrank150-sudo/Home-gym/actions/runs/47668216868/artifacts/15995398671). GitHub sign-in may be needed. The artifact expires December 13, 2026; rerun the workflow to regenerate it.
 - The artifact includes a SHA256 file for the IPA. It contains no Apple signing credentials.
 
-**This package is unsigned.** It must be personally signed before installation; downloading or building it does not verify installation. See [Windows signing and other installation routes](iOS/INSTALLATION.md). The user can borrow a Mac but prefers to avoid that inconvenience, so evaluate Windows signing first and keep Mac/Xcode as the fallback.
+**This package is unsigned.** It must be personally signed before installation; downloading or building it does not verify installation. See [Windows signing and other installation routes](iOS/INSTALLATION.md).
 
 ## Still unverified
 
