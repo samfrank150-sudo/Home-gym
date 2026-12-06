@@ -13,7 +13,8 @@ final class HomeGymUITests: XCTestCase {
         let enlarge = app.descendants(matching: .any)["enlarge-exercise-picture"].firstMatch
         for _ in 0..<6 {
             if enlarge.isHittable { break }
-            app.swipeUp()
+            let list = app.collectionViews.firstMatch
+            list.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.75)).press(forDuration: 0.05, thenDragTo: list.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.45)))
         }
         XCTAssertTrue(enlarge.isHittable, app.debugDescription)
         enlarge.tap()
