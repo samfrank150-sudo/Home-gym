@@ -6,6 +6,7 @@ final class HomeGymUITests: XCTestCase {
         app.launch()
         XCUIDevice.shared.orientation = .landscapeLeft
         XCTAssertTrue(app.buttons["Start session"].waitForExistence(timeout: 10))
+        assertWholeBlockVisible(app)
         capture("Landscape whiteboard")
         app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Easy march")).firstMatch.tap()
         XCTAssertTrue(app.staticTexts["A gentle standing warm-up."].waitForExistence(timeout: 5))
@@ -46,6 +47,8 @@ final class HomeGymUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Pause strength"].exists)
         app.buttons["Next block"].tap()
         XCTAssertTrue(app.staticTexts["Push + pull"].exists)
+        assertWholeBlockVisible(app)
+        capture("Entire first strength block in landscape")
         app.buttons["Pause strength"].tap()
         XCTAssertTrue(app.buttons["Pause session"].exists)
         XCTAssertTrue(app.staticTexts["Strength paused"].exists)
@@ -59,6 +62,7 @@ final class HomeGymUITests: XCTestCase {
         app.buttons["Resume strength"].tap()
         app.buttons["Next block"].tap()
         XCTAssertTrue(app.staticTexts["Arms + core"].exists)
+        assertWholeBlockVisible(app)
         app.buttons["Pause session"].tap()
         XCTAssertTrue(app.buttons["Resume session"].exists)
         capture("Paused second block")
@@ -73,5 +77,18 @@ final class HomeGymUITests: XCTestCase {
     private func capture(_ name: String) {
         let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         attachment.name = name; attachment.lifetime = .keepAlways; add(attachment)
+    }
+    private func assertWholeBlockVisible(_ app: XCUIApplication) {
+        let screen = app.windows.firstMatch.frame
+        let controlsTop = app.buttons["Finish"].frame.minY
+        for index in 0..<4 {
+            let row = app.buttons["board-exercise-\(index)"]
+            XCTAssertTrue(row.exists && row.isHittable, "Exercise \(index + 1) must be visible without scrolling")
+            XCTAssertGreaterThan(row.frame.height, 25)
+            XCTAssertGreaterThanOrEqual(row.frame.minX, screen.minX)
+            XCTAssertLessThanOrEqual(row.frame.maxX, screen.maxX)
+            XCTAssertGreaterThanOrEqual(row.frame.minY, screen.minY)
+            XCTAssertLessThanOrEqual(row.frame.maxY, controlsTop, "All four rows must fit above the controls")
+        }
     }
 }

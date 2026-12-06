@@ -25,23 +25,25 @@ struct GymView: View {
     var body: some View {
         GeometryReader { geo in
             let wide = geo.size.width > geo.size.height
-            VStack(spacing: 10) {
+            VStack(spacing: wide ? 6 : 10) {
                 HStack {
-                    Text("HOME GYM").font(.system(.headline, design: .rounded)).tracking(3)
+                    Text("HOME GYM").font(.system(wide ? .caption : .headline, design: .rounded)).tracking(3)
                     Spacer()
-                    Button { sheet = .strap } label: { Label("Chest strap", systemImage: "heart") }
+                    Button { sheet = .strap } label: {
+                        if wide { Image(systemName: "heart") } else { Label("Chest strap", systemImage: "heart") }
+                    }.accessibilityLabel("Chest strap")
                     Button { sheet = .library } label: { Image(systemName: "books.vertical") }.accessibilityLabel("Workout library")
                     Button { sheet = .airplay } label: { Image(systemName: "airplayvideo") }.accessibilityLabel("TV mirroring help")
                     Button { sheet = .history } label: { Image(systemName: "clock.arrow.circlepath") }.accessibilityLabel("History")
                     Button { sheet = .settings } label: { Image(systemName: "gearshape") }.accessibilityLabel("Settings")
                 }.font(.subheadline)
                 if wide {
-                    HStack(alignment: .top, spacing: 16) { whiteboard; dashboard.frame(width: max(205, geo.size.width * 0.28)) }
+                    HStack(spacing: 10) { landscapeBoard; landscapeDashboard.frame(width: max(150, geo.size.width * 0.23)) }
                 } else {
                     ScrollView { VStack(spacing: 14) { whiteboard; dashboard } }
                 }
-                controls
-            }.padding(wide ? 14 : 18).background(Color.white).foregroundStyle(.black)
+                controls(wide: wide)
+            }.padding(wide ? 8 : 18).background(Color.white).foregroundStyle(.black)
         }
         .sheet(item: $sheet) { panel in
             NavigationStack {
@@ -66,6 +68,76 @@ struct GymView: View {
             Button("Finish & save") { gym.finish() }
         }
     }
+    private var strengthStatus: String {
+        gym.board.complete(gym.workout) ? "Strength complete" : !gym.board.started ? "Strength not started" : gym.board.running && gym.running ? "Strength running" : "Strength paused"
+    }
+    private var strengthControls: some View {
+        Group {
+            Button(gym.board.running ? "Pause strength" : gym.board.started ? "Resume strength" : "Start strength") { gym.startPauseStrength() }
+                .disabled(!gym.running || gym.board.complete(gym.workout))
+            Button("Next block") { gym.skipBlock() }
+                .disabled(!gym.running || !gym.board.running || gym.board.complete(gym.workout))
+        }.buttonStyle(.bordered).font(.caption.bold())
+    }
+    private var landscapeBoard: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack {
+                Button { sheet = .library } label: { Label(gym.workout.name, systemImage: "chevron.down") }
+                    .disabled(gym.session != nil).lineLimit(1).minimumScaleFactor(0.8)
+                Spacer(minLength: 4)
+                Text(gym.board.isWarmUp(gym.workout) ? "WARM-UP" : "BLOCK \(gym.board.index(gym.workout) + 1) / \(gym.workout.blocks.count)").font(.caption.bold())
+            }.font(.caption)
+            Divider().overlay(.black)
+            HStack {
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(gym.board.complete(gym.workout) ? "Board complete!" : gym.board.isWarmUp(gym.workout) ? "Warm-up" : gym.workout.blocks[gym.board.index(gym.workout)].title)
+                        .font(.custom("ChalkboardSE-Bold", size: 25)).lineLimit(1).minimumScaleFactor(0.7)
+                    Text(strengthStatus).font(.system(size: 10)).accessibilityIdentifier("strength-status")
+                }
+                Spacer(minLength: 4)
+                Text(clock(gym.board.remaining(gym.workout))).font(.system(size: 32, weight: .semibold, design: .monospaced)).accessibilityIdentifier("strength-countdown")
+            }
+            if gym.board.complete(gym.workout) {
+                Text("Session still tracking. Finish when you're ready.").frame(maxHeight: .infinity)
+            } else {
+                GeometryReader { area in
+                    let items = gym.boardItems
+                    let rowHeight = area.size.height / CGFloat(max(1, items.count))
+                    VStack(spacing: 0) {
+                        ForEach(Array(items.enumerated()), id: \.offset) { index, item in
+                            Button { exerciseItem = ExerciseSelection(item: item) } label: {
+                                HStack(spacing: 8) {
+                                    Text(gym.library.exercise(item.exerciseId)?.name ?? item.exerciseId)
+                                        .font(.custom("ChalkboardSE-Regular", size: 23)).lineLimit(2).minimumScaleFactor(0.7)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                    Text(item.prescription.label).font(.custom("ChalkboardSE-Regular", size: 21))
+                                        .lineLimit(2).minimumScaleFactor(0.7).frame(width: 70, alignment: .trailing)
+                                    Text(item.resistance.rawValue).font(.custom("ChalkboardSE-Bold", size: 21)).frame(width: 30)
+                                }.foregroundStyle(.black).frame(height: rowHeight).contentShape(Rectangle())
+                                    .overlay(alignment: .bottom) { if index < items.count - 1 { Divider() } }
+                            }.buttonStyle(.plain).accessibilityIdentifier("board-exercise-\(index)")
+                        }
+                    }
+                }
+            }
+            Text("L: 4+ reps left · M: 2–3 · H: 1–2 · BW: bodyweight · tap for pictures & cues")
+                .font(.system(size: 9)).lineLimit(1).minimumScaleFactor(0.7)
+        }.padding(10).frame(maxWidth: .infinity, maxHeight: .infinity)
+            .overlay(RoundedRectangle(cornerRadius: 4).stroke(.black, lineWidth: 2))
+            .accessibilityIdentifier("landscape-workout-board")
+    }
+    private var landscapeDashboard: some View {
+        VStack(spacing: 6) {
+            HeartTile(gym: gym, monitor: gym.hr, compact: true)
+            HStack { metric("SESSION", clock(gym.session?.elapsed ?? 0)); metric("POINTS", String(gym.session?.points ?? 0)) }
+            HStack { metric("EST. KCAL", String(format: "%.0f", gym.session?.estimatedCalories ?? 0)); metric("ACTIVITY", gym.activity.rawValue) }
+            Text("1 point / minute at 159+ BPM\nCalories: activity MET estimate").font(.system(size: 9)).multilineTextAlignment(.center).foregroundStyle(.secondary)
+            if gym.notice != "Repeat the circuit with good technique. Rest as needed; tap an exercise for instructions." {
+                Text(gym.notice).font(.system(size: 10)).lineLimit(3).minimumScaleFactor(0.8)
+            }
+            Spacer(minLength: 0)
+        }
+    }
     private var whiteboard: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
@@ -81,17 +153,7 @@ struct GymView: View {
                 Spacer()
                 Text(clock(gym.board.remaining(gym.workout))).font(.system(size: 34, weight: .semibold, design: .monospaced)).minimumScaleFactor(0.6).accessibilityIdentifier("strength-countdown")
             }
-            HStack(spacing: 8) {
-                Text(gym.board.complete(gym.workout) ? "Strength complete" : !gym.board.started ? "Strength not started" : gym.board.running && gym.running ? "Strength running" : "Strength paused")
-                    .font(.caption).accessibilityIdentifier("strength-status")
-                Spacer(minLength: 0)
-                Button(gym.board.running ? "Pause strength" : gym.board.started ? "Resume strength" : "Start strength") { gym.startPauseStrength() }
-                    .buttonStyle(.bordered).font(.caption.bold())
-                    .disabled(!gym.running || gym.board.complete(gym.workout))
-                Button("Next block") { gym.skipBlock() }
-                    .buttonStyle(.bordered).font(.caption)
-                    .disabled(!gym.running || !gym.board.running || gym.board.complete(gym.workout))
-            }
+            HStack { Text(strengthStatus).font(.caption).accessibilityIdentifier("strength-status"); Spacer(); strengthControls }
             ScrollView {
                 VStack(alignment: .leading, spacing: 10) {
                     if gym.board.complete(gym.workout) {
@@ -133,12 +195,13 @@ struct GymView: View {
     private func metric(_ label: String, _ value: String) -> some View {
         VStack(spacing: 3) { Text(label).font(.system(size: 10, weight: .semibold)); Text(value).font(.system(size: 20, weight: .semibold, design: .rounded)).minimumScaleFactor(0.5).lineLimit(1) }.frame(maxWidth: .infinity)
     }
-    private var controls: some View {
+    private func controls(wide: Bool) -> some View {
         HStack(spacing: 10) {
             Menu {
                 ForEach(Activity.allCases, id: \.self) { a in Button(a.rawValue) { gym.switchActivity(a) } }
             } label: { Label(gym.activity.rawValue, systemImage: "figure.run") }
             Spacer(minLength: 0)
+            if wide { strengthControls }
             Button { gym.startPause() } label: {
                 Label(gym.running ? "Pause session" : gym.session == nil ? "Start session" : "Resume session",
                       systemImage: gym.running ? "pause.fill" : "play.fill")
@@ -156,16 +219,17 @@ struct GymView: View {
 struct HeartTile: View {
     @ObservedObject var gym: GymModel
     @ObservedObject var monitor: HeartRateMonitor
+    var compact = false
     var body: some View {
         let bpm = gym.liveBPM
         let zones = gym.session?.zones ?? gym.zones
         let index = bpm.flatMap { zones.index($0) }
         VStack(spacing: 2) {
-            Text(bpm.map { String($0) } ?? "â€”").font(.system(size: 55, weight: .bold, design: .rounded)).monospacedDigit()
+            Text(bpm.map { String($0) } ?? "â€”").font(.system(size: compact ? 44 : 55, weight: .bold, design: .rounded)).monospacedDigit()
             Text(index.map { Zones.names[$0].uppercased() + " Â· BPM" } ?? (bpm == nil ? "NO LIVE HR" : "BELOW GRAY Â· BPM")).font(.caption.bold())
-            Text(monitor.status).font(.caption2).lineLimit(2).multilineTextAlignment(.center)
+            Text(monitor.status).font(.system(size: compact ? 9 : 11)).lineLimit(2).multilineTextAlignment(.center)
             if let bpm { Text("\(Int(Double(bpm) / Double(zones.maxHR) * 100))% of max \(zones.maxHR)").font(.caption2) }
-        }.padding(10).frame(maxWidth: .infinity).background((index.map { zoneColors[$0] } ?? .gray).opacity(0.22)).clipShape(RoundedRectangle(cornerRadius: 12))
+        }.padding(compact ? 6 : 10).frame(maxWidth: .infinity).background((index.map { zoneColors[$0] } ?? .gray).opacity(0.22)).clipShape(RoundedRectangle(cornerRadius: 12))
     }
 }
 
