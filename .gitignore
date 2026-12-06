@@ -1,0 +1,5 @@
+iOS/.build/
+iOS/build/
+iOS/*.xcodeproj/
+iOS/Info.plist
+.DS_Store

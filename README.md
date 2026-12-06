@@ -1,5 +1,21 @@
 # Home Gym
 
+## Native iPhone prototype
+
+The native SwiftUI app is in [`iOS/`](iOS/). It uses Apple's Core Bluetooth directly for standard chest straps (180D / 2A37). The original web app below is preserved; installing the website does **not** install the native Bluetooth app.
+
+Read [installation options, costs and blockers](iOS/INSTALLATION.md) before paying for anything. Read [validation and device checklist](iOS/VALIDATION.md) for what is and is not verified.
+
+On a Mac with Xcode and XcodeGen: `cd iOS && xcodegen generate`, then open `HomeGym.xcodeproj`, select your signing team and an iPhone, and Run. Core tests: `cd iOS && swift test`. The GitHub workflow compiles an **unsigned simulator app**, not an iPhone installer.
+
+Native features: whiteboard with black Chalkboard SE lettering; three sample routines with three 15-minute blocks each; independent continuous session tracking across strength/run/bike; pause/resume; transition chime; adjustable zones/max HR; default zones 95–114 gray, 115–133 blue, 134–158 green, 159–173 orange, 174+ red, max 189; one Zone Point per accumulated minute at 159+; activity MET calorie estimates; local summary/history and Share CSV. The library remains intentionally small pending your workout instructions.
+
+HR samples expire after five seconds. Invalid readings, poor skin contact and disconnected time earn no points. Below-gray HR and missing HR are separate in summaries. Zone/weight settings are frozen per session. Switching activity does not reset either clock. Skipping a block changes only the board. After all blocks, session tracking continues until Finish. Pausing stops both clocks; leaving the foreground pauses automatically. Interrupted sessions recover into History from the last five-second checkpoint, without counting time while closed.
+
+No analytics, remote account, HealthKit access, backend, subscription, or paid build service is configured. History is stored only in the app's iPhone storage; export before uninstalling.
+
+## Original web prototype
+
 A buildless, landscape-first workout PWA for iPhone and TV screen mirroring.
 
 ## Publish

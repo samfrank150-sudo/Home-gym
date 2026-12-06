@@ -1,0 +1,29 @@
+name: Native iPhone checks
+on:
+  push:
+    paths: ['iOS/**', '.github/workflows/ios.yml']
+  pull_request:
+    paths: ['iOS/**', '.github/workflows/ios.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Core tests
+        working-directory: iOS
+        run: swift test
+      - name: Generate Xcode project
+        working-directory: iOS
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Compile native app without signing
+        working-directory: iOS
+        run: xcodebuild -project HomeGym.xcodeproj -scheme HomeGym -sdk iphonesimulator -configuration Debug -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HomeGym-simulator-only-not-installable-on-iPhone
+          path: iOS/build/Build/Products/Debug-iphonesimulator/HomeGym.app

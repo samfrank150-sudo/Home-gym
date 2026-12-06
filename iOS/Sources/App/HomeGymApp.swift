@@ -1,0 +1,256 @@
+import SwiftUI
+
+@main struct HomeGymApp: App {
+    @StateObject private var gym = GymModel()
+    @Environment(\.scenePhase) private var phase
+    var body: some Scene {
+        WindowGroup { GymView(gym: gym).preferredColorScheme(.light)
+            .onChange(of: phase) { if $0 != .active { gym.background() } }
+        }
+    }
+}
+
+private let zoneColors: [Color] = [.gray, .blue, .green, .orange, .red]
+private func clock(_ seconds: Double) -> String {
+    let s = max(0, Int(ceil(seconds)))
+    return s >= 3600 ? String(format: "%d:%02d:%02d", s / 3600, s / 60 % 60, s % 60) : String(format: "%02d:%02d", s / 60, s % 60)
+}
+struct GymView: View {
+    @ObservedObject var gym: GymModel
+    @State private var sheet: Panel?
+    @State private var confirmFinish = false
+    enum Panel: String, Identifiable { case strap, settings, history, airplay; var id: String { rawValue } }
+    var body: some View {
+        GeometryReader { geo in
+            let wide = geo.size.width > geo.size.height
+            VStack(spacing: 10) {
+                HStack {
+                    Text("HOME GYM").font(.system(.headline, design: .rounded)).tracking(3)
+                    Spacer()
+                    Button { sheet = .strap } label: { Label("Chest strap", systemImage: "heart") }
+                    Button { sheet = .airplay } label: { Image(systemName: "airplayvideo") }.accessibilityLabel("TV mirroring help")
+                    Button { sheet = .history } label: { Image(systemName: "clock.arrow.circlepath") }.accessibilityLabel("History")
+                    Button { sheet = .settings } label: { Image(systemName: "gearshape") }.accessibilityLabel("Settings")
+                }.font(.subheadline)
+                if wide {
+                    HStack(alignment: .top, spacing: 16) { whiteboard; dashboard.frame(width: max(205, geo.size.width * 0.28)) }
+                } else {
+                    ScrollView { VStack(spacing: 14) { whiteboard; dashboard } }
+                }
+                controls
+            }.padding(wide ? 14 : 18).background(Color.white).foregroundStyle(.black)
+        }
+        .sheet(item: $sheet) { panel in
+            NavigationStack {
+                Group {
+                    switch panel {
+                    case .strap: StrapView(monitor: gym.hr)
+                    case .settings: SettingsView(gym: gym)
+                    case .history: HistoryView(gym: gym)
+                    case .airplay: AirPlayHelp()
+                    }
+                }.toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { sheet = nil } } }
+            }.preferredColorScheme(.light)
+        }
+        .confirmationDialog("Finish and save this session?", isPresented: $confirmFinish, titleVisibility: .visible) {
+            Button("Finish & save") { gym.finish() }
+        }
+    }
+    private var whiteboard: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Menu {
+                    ForEach(Workout.samples) { w in Button(w.name) { gym.choose(w) } }
+                } label: { Label(gym.workout.name, systemImage: "chevron.down") }
+                .disabled(gym.session != nil)
+                Spacer()
+                Text("\(min(gym.workout.blocks.count, gym.board.index(count: gym.workout.blocks.count) + 1)) / \(gym.workout.blocks.count) · 15 MIN").font(.caption.bold())
+            }
+            Divider().overlay(.black)
+            HStack(alignment: .firstTextBaseline) {
+                Text(gym.board.complete(count: gym.workout.blocks.count) ? "Board complete!" : gym.workout.blocks[gym.board.index(count: gym.workout.blocks.count)].title)
+                    .font(.custom("ChalkboardSE-Bold", size: 28)).minimumScaleFactor(0.6)
+                Spacer()
+                Text(clock(gym.board.remaining(count: gym.workout.blocks.count))).font(.system(size: 34, weight: .semibold, design: .monospaced)).minimumScaleFactor(0.6)
+            }
+            ScrollView {
+                VStack(alignment: .leading, spacing: 10) {
+                    if gym.board.complete(count: gym.workout.blocks.count) {
+                        Text("Keep moving, or finish when you're ready. Your session is still tracking.")
+                    } else {
+                        ForEach(gym.workout.blocks[gym.board.index(count: gym.workout.blocks.count)].lines, id: \.self) { line in Text(line).frame(maxWidth: .infinity, alignment: .leading) }
+                    }
+                }.font(.custom("ChalkboardSE-Regular", size: 25)).padding(.vertical, 4)
+            }
+            Text(gym.notice).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+        }.padding(16).frame(maxWidth: .infinity, minHeight: 220, maxHeight: .infinity, alignment: .topLeading)
+            .overlay(RoundedRectangle(cornerRadius: 4).stroke(.black, lineWidth: 2))
+    }
+    private var dashboard: some View {
+        VStack(spacing: 10) {
+            HeartTile(gym: gym, monitor: gym.hr)
+            HStack {
+                metric("SESSION", clock(gym.session?.elapsed ?? 0))
+                metric("ZONE POINTS", String(gym.session?.points ?? 0))
+            }
+            HStack {
+                metric("EST. KCAL", String(format: "%.0f", gym.session?.estimatedCalories ?? 0))
+                metric("ACTIVITY", gym.activity.rawValue)
+            }
+            Text("1 point per accumulated minute at 159+ BPM").font(.caption2).multilineTextAlignment(.center)
+            Text("Calories: fixed activity MET estimate, not measured from your strap.").font(.caption2).foregroundStyle(.secondary).multilineTextAlignment(.center)
+            Spacer(minLength: 0)
+        }
+    }
+    private func metric(_ label: String, _ value: String) -> some View {
+        VStack(spacing: 3) { Text(label).font(.system(size: 10, weight: .semibold)); Text(value).font(.system(size: 20, weight: .semibold, design: .rounded)).minimumScaleFactor(0.5).lineLimit(1) }.frame(maxWidth: .infinity)
+    }
+    private var controls: some View {
+        HStack(spacing: 10) {
+            Menu {
+                ForEach(Activity.allCases, id: \.self) { a in Button(a.rawValue) { gym.switchActivity(a) } }
+            } label: { Label(gym.activity.rawValue, systemImage: "figure.run") }
+            Spacer(minLength: 0)
+            Button(gym.running ? "Pause" : gym.session == nil ? "Start session" : "Resume") { gym.startPause() }.buttonStyle(.borderedProminent).tint(.black)
+            Button("Next block") { gym.skipBlock() }.disabled(gym.session == nil || gym.board.complete(count: gym.workout.blocks.count))
+            Button("Finish") { confirmFinish = true }.disabled(gym.session == nil)
+        }.font(.subheadline).buttonStyle(.bordered).controlSize(.regular)
+    }
+}
+
+struct HeartTile: View {
+    @ObservedObject var gym: GymModel
+    @ObservedObject var monitor: HeartRateMonitor
+    var body: some View {
+        let bpm = gym.liveBPM
+        let zones = gym.session?.zones ?? gym.zones
+        let index = bpm.flatMap { zones.index($0) }
+        VStack(spacing: 2) {
+            Text(bpm.map { String($0) } ?? "—").font(.system(size: 55, weight: .bold, design: .rounded)).monospacedDigit()
+            Text(index.map { Zones.names[$0].uppercased() + " · BPM" } ?? (bpm == nil ? "NO LIVE HR" : "BELOW GRAY · BPM")).font(.caption.bold())
+            Text(monitor.status).font(.caption2).lineLimit(2).multilineTextAlignment(.center)
+            if let bpm { Text("\(Int(Double(bpm) / Double(zones.maxHR) * 100))% of max \(zones.maxHR)").font(.caption2) }
+        }.padding(10).frame(maxWidth: .infinity).background((index.map { zoneColors[$0] } ?? .gray).opacity(0.22)).clipShape(RoundedRectangle(cornerRadius: 12))
+    }
+}
+
+struct StrapView: View {
+    @ObservedObject var monitor: HeartRateMonitor
+    var body: some View {
+        List {
+            Section("Bluetooth LE chest strap") {
+                Text(monitor.status)
+                Button("Scan for straps") { monitor.scan() }
+                Button("Disconnect") { monitor.disconnect() }
+                ForEach(monitor.devices, id: \.identifier) { device in
+                    Button { monitor.connect(device) } label: {
+                        VStack(alignment: .leading) { Text(device.name ?? "Heart rate sensor"); Text(String(device.identifier.uuidString.suffix(8))).font(.caption).foregroundStyle(.secondary) }
+                    }
+                }
+            }
+            Section("Before connecting") {
+                Text("Wear and wake the strap. Close other apps using it if it allows only one connection. Select it here; standard service 180D and measurement 2A37 are required. ANT+ only straps are not supported.")
+                Text("A reading expires after 5 seconds. Missing or poor-contact readings do not earn Zone Points. No real strap or TV testing has been verified by this prototype's author.")
+            }
+        }.navigationTitle("Chest strap")
+    }
+}
+
+struct SettingsView: View {
+    @ObservedObject var gym: GymModel
+    @State private var zones = Zones()
+    @State private var weight = 75.0
+    @State private var saved = false
+    var body: some View {
+        Form {
+            Section("Heart rate zones · lower bounds") {
+                ForEach(0..<5, id: \.self) { i in
+                    HStack { Text(Zones.names[i]); Spacer(); TextField("BPM", value: $zones.starts[i], format: .number).keyboardType(.numberPad).multilineTextAlignment(.trailing).frame(width: 80) }
+                }
+                HStack { Text("Max HR"); Spacer(); TextField("Max HR", value: $zones.maxHR, format: .number).keyboardType(.numberPad).multilineTextAlignment(.trailing) }
+                Text("Each zone ends one BPM below the next zone. Below \(zones.starts[0]) is tracked separately. Zone Points always use 159+ BPM.").font(.caption)
+                Button("Restore default zones") { zones = Zones() }
+            }.disabled(gym.session != nil)
+            Section("Calorie estimate") {
+                HStack { Text("Weight (kg)"); Spacer(); TextField("kg", value: $weight, format: .number).keyboardType(.decimalPad).multilineTextAlignment(.trailing) }
+                Text("Set your weight before starting. Estimate = MET × 3.5 × kg ÷ 200 × minutes. Strength 3.5 MET, run 8, bike 6. Includes resting energy; intensity is not measured.").font(.caption)
+            }.disabled(gym.session != nil)
+            Section {
+                Button(saved ? "Saved" : "Save zones & weight") { gym.saveSettings(zones: zones, weight: weight); saved = true }.disabled(!zones.valid || !(20...300).contains(weight) || gym.session != nil)
+                if !zones.valid { Text("Use increasing zone starts; max HR must be at least the red start and no more than 250.").foregroundStyle(.red) }
+                if gym.session != nil { Text("Finish the current session to change zones or weight. Its settings are saved with its summary.") }
+            }
+            Section("Sound") {
+                Toggle("Block transition chime", isOn: $gym.chimeEnabled)
+                Button("Test chime") { gym.testChime() }
+            }
+        }.navigationTitle("Settings").onAppear { zones = gym.zones; weight = gym.weightKG }
+    }
+}
+
+struct HistoryView: View {
+    @ObservedObject var gym: GymModel
+    @State private var exportURL: URL?
+    @State private var error: String?
+    var body: some View {
+        List {
+            Section {
+                if gym.history.isEmpty { Text("Finish a session to save your first summary.") }
+                Button("Prepare history CSV") {
+                    do { exportURL = try gym.csv(); error = nil } catch { self.error = error.localizedDescription }
+                }.disabled(gym.history.isEmpty)
+                if let exportURL { ShareLink("Share CSV", item: exportURL) }
+                if let error { Text(error).foregroundStyle(.red) }
+                Text("Saved on this iPhone. Export before uninstalling. No account or cloud sync.").font(.caption)
+            }
+            ForEach(gym.history) { s in
+                NavigationLink { SessionDetail(session: s) } label: {
+                    VStack(alignment: .leading) {
+                        Text(s.workout).font(.headline)
+                        Text(s.started.formatted(date: .abbreviated, time: .shortened))
+                        Text("\(clock(s.elapsed)) · \(s.points) points · \(Int(s.estimatedCalories)) estimated kcal").font(.caption)
+                        if s.interrupted { Text("Recovered interrupted session").font(.caption).foregroundStyle(.orange) }
+                    }
+                }
+            }
+        }.navigationTitle("History & export")
+    }
+}
+struct SessionDetail: View {
+    let session: Session
+    var body: some View {
+        List {
+            Section("Session summary") {
+                LabeledContent("Total active time", value: clock(session.elapsed))
+                LabeledContent("Average HR", value: session.averageHR.map { String(format: "%.0f BPM", $0) } ?? "No readings")
+                LabeledContent("Peak HR", value: session.peakHR == 0 ? "No readings" : "\(session.peakHR) BPM")
+                LabeledContent("HR coverage", value: clock(session.measuredSeconds))
+                LabeledContent("Missing HR", value: clock(session.missingSeconds))
+                LabeledContent("Zone Points (159+)", value: String(session.points))
+                LabeledContent("Time at 159+", value: clock(session.highSeconds))
+                LabeledContent("Estimated kcal", value: String(format: "%.0f", session.estimatedCalories))
+                Text("Activity-based MET estimate using \(Int(session.weightKG)) kg. Not a measured calorie burn.").font(.caption)
+            }
+            Section("Activity time") {
+                ForEach(Activity.allCases, id: \.self) { a in LabeledContent(a.rawValue, value: clock(session.activitySeconds[a.rawValue, default: 0])) }
+            }
+            Section("Time in each zone") {
+                LabeledContent("Below \(session.zones.starts[0])", value: clock(session.belowZoneSeconds))
+                ForEach(0..<5, id: \.self) { i in
+                    LabeledContent("\(Zones.names[i]) · \(session.zones.starts[i])\(i < 4 ? "–\(session.zones.starts[i + 1] - 1)" : "+")", value: clock(session.zoneSeconds[i]))
+                }
+            }
+        }.navigationTitle(session.workout)
+    }
+}
+struct AirPlayHelp: View {
+    var body: some View {
+        List {
+            Text("1. Connect the iPhone and AirPlay-compatible TV or Apple TV to the same Wi-Fi network.")
+            Text("2. Open Control Center → Screen Mirroring → choose your TV. Enter its code if asked.")
+            Text("3. Turn off Portrait Orientation Lock, return here and rotate the phone sideways.")
+            Text("Keep this app visible. An active session keeps the screen awake. Leaving the app pauses tracking; resume when you return. No computer is needed in the gym.")
+            Text("This mirrors the entire iPhone screen, including menus. Chime routing and TV layout need testing on your equipment. If mirroring fails, check the TV supports AirPlay, not just the Apple TV streaming app.")
+        }.navigationTitle("Show on your TV")
+    }
+}

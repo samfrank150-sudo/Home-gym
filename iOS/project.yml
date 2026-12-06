@@ -1,0 +1,33 @@
+name: HomeGym
+options:
+  bundleIdPrefix: com.samfrank.homegym
+  deploymentTarget:
+    iOS: '16.0'
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+    TARGETED_DEVICE_FAMILY: '1'
+    CODE_SIGN_STYLE: Automatic
+targets:
+  HomeGym:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.samfrank.homegym.prototype
+        MARKETING_VERSION: '0.1.0'
+        CURRENT_PROJECT_VERSION: '1'
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Home Gym
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        NSBluetoothAlwaysUsageDescription: Connect to your chest strap to display and record heart rate during your workout.
+        UIRequiresFullScreen: true
+schemes:
+  HomeGym:
+    build:
+      targets:
+        HomeGym: all
