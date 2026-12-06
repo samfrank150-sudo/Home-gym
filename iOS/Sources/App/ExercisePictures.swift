@@ -40,6 +40,10 @@ struct ZoomableExercisePicture: UIViewRepresentable {
         let view = PictureScrollView()
         view.delegate = context.coordinator
         view.pictureView.image = image
+        view.pictureView.isAccessibilityElement = true
+        view.pictureView.accessibilityTraits = .image
+        view.pictureView.accessibilityLabel = "Exercise position picture; pinch to zoom"
+        view.pictureView.accessibilityIdentifier = "enlarged-exercise-position-picture"
         view.backgroundColor = .white
         view.bouncesZoom = true
         return view

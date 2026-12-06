@@ -10,6 +10,17 @@ final class HomeGymUITests: XCTestCase {
         app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Easy march")).firstMatch.tap()
         XCTAssertTrue(app.staticTexts["A gentle standing warm-up."].waitForExistence(timeout: 5))
         XCTAssertTrue(app.images["exercise-position-picture"].waitForExistence(timeout: 5))
+        let enlarge = app.buttons["Enlarge picture"]
+        for _ in 0..<3 {
+            if enlarge.isHittable { break }
+            app.swipeUp()
+        }
+        enlarge.tap()
+        let largePicture = app.images["enlarged-exercise-position-picture"]
+        XCTAssertTrue(largePicture.waitForExistence(timeout: 5))
+        largePicture.pinch(withScale: 1.5, velocity: 1)
+        capture("Enlarged exercise position picture")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
         let technique = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Stand tall near a stable support.")).firstMatch
         for _ in 0..<5 {
             if technique.exists { break }
