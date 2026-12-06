@@ -111,7 +111,15 @@ struct GymView: View {
                 ForEach(Activity.allCases, id: \.self) { a in Button(a.rawValue) { gym.switchActivity(a) } }
             } label: { Label(gym.activity.rawValue, systemImage: "figure.run") }
             Spacer(minLength: 0)
-            Button(gym.running ? "Pause" : gym.session == nil ? "Start session" : "Resume") { gym.startPause() }.buttonStyle(.borderedProminent).tint(.black)
+            Button { gym.startPause() } label: {
+                Label(gym.running ? "Pause" : gym.session == nil ? "Start session" : "Resume",
+                      systemImage: gym.running ? "pause.fill" : "play.fill")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Color.white)
+                    .padding(.horizontal, 16)
+                    .frame(minHeight: 44)
+                    .background(Color.black, in: RoundedRectangle(cornerRadius: 10))
+            }.buttonStyle(.plain)
             Button("Next block") { gym.skipBlock() }.disabled(gym.session == nil || gym.board.complete(count: gym.workout.blocks.count))
             Button("Finish") { confirmFinish = true }.disabled(gym.session == nil)
         }.font(.subheadline).buttonStyle(.bordered).controlSize(.regular)
