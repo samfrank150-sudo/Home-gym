@@ -13,6 +13,8 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - name: Verify picture coverage
+        run: python3 library/check_images.py
       - name: Core tests
         working-directory: iOS
         run: swift test

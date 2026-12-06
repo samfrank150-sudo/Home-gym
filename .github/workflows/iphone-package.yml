@@ -11,6 +11,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: Verify picture coverage
+        run: python3 library/check_images.py
       - name: Generate native project
         working-directory: iOS
         run: |

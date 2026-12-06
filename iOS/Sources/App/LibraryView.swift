@@ -14,6 +14,9 @@ struct ExerciseDetail: View {
             List {
                 Section {
                     Text(e.description)
+                }
+                ExercisePictureSection(exercise: e)
+                Section {
                     if isAlternative {
                         Text("Alternative technique only. Choose appropriate reps and comfortable resistance for this movement; the original prescription does not carry over.").fontWeight(.semibold)
                     } else {

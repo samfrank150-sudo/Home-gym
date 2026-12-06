@@ -9,8 +9,13 @@ final class HomeGymUITests: XCTestCase {
         capture("Landscape whiteboard")
         app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Easy march")).firstMatch.tap()
         XCTAssertTrue(app.staticTexts["A gentle standing warm-up."].waitForExistence(timeout: 5))
-        app.swipeUp()
-        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Stand tall near a stable support.")).firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.images["exercise-position-picture"].waitForExistence(timeout: 5))
+        let technique = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Stand tall near a stable support.")).firstMatch
+        for _ in 0..<5 {
+            if technique.exists { break }
+            app.swipeUp()
+        }
+        XCTAssertTrue(technique.waitForExistence(timeout: 5))
         capture("Exercise instructions")
         app.buttons["Done"].tap()
         app.buttons["Start session"].tap()
