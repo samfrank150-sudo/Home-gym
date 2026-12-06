@@ -102,13 +102,18 @@ public enum SessionCSV {
     public static func export(_ sessions: [Session]) -> String {
         let header = "id,started_utc,workout,elapsed_seconds,strength_seconds,run_seconds,bike_seconds,average_hr,peak_hr,hr_measured_seconds,hr_missing_seconds,below_gray_seconds,gray_seconds,blue_seconds,green_seconds,orange_seconds,red_seconds,seconds_at_159_plus,zone_points,estimated_kcal,weight_kg,zone_lower_bounds,max_hr,interrupted"
         let iso = ISO8601DateFormatter()
-        return ([header] + sessions.map { s in
-            let values: [String] = [s.id.uuidString, iso.string(from: s.started), s.workout, String(s.elapsed)]
-                + Activity.allCases.map { String(s.activitySeconds[$0.rawValue, default: 0]) }
-                + [s.averageHR.map { String($0) } ?? "", String(s.peakHR), String(s.measuredSeconds), String(s.missingSeconds), String(s.belowZoneSeconds)]
-                + s.zoneSeconds.map { String($0) }
-                + [String(s.highSeconds), String(s.points), String(s.estimatedCalories), String(s.weightKG), s.zones.starts.map { String($0) }.joined(separator: ";"), String(s.zones.maxHR), String(s.interrupted)]
-            return values.map(cell).joined(separator: ",")
-        }).joined(separator: "\r\n") + "\r\n"
+        var rows = [header]
+        for s in sessions {
+            var values = [s.id.uuidString, iso.string(from: s.started), s.workout, String(s.elapsed)]
+            for a in Activity.allCases { values.append(String(s.activitySeconds[a.rawValue, default: 0])) }
+            values.append(s.averageHR.map { String($0) } ?? "")
+            values.append(contentsOf: [String(s.peakHR), String(s.measuredSeconds), String(s.missingSeconds), String(s.belowZoneSeconds)])
+            values.append(contentsOf: s.zoneSeconds.map { String($0) })
+            values.append(contentsOf: [String(s.highSeconds), String(s.points), String(s.estimatedCalories), String(s.weightKG)])
+            values.append(s.zones.starts.map { String($0) }.joined(separator: ";"))
+            values.append(contentsOf: [String(s.zones.maxHR), String(s.interrupted)])
+            rows.append(values.map(cell).joined(separator: ","))
+        }
+        return rows.joined(separator: "\r\n") + "\r\n"
     }
 }
