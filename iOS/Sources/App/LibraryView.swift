@@ -4,11 +4,11 @@ import UniformTypeIdentifiers
 struct ExerciseSelection: Identifiable {
     let id = UUID()
     let item: ExerciseItem
-    var isAlternative = false
 }
 struct ExerciseDetail: View {
     let library: WorkoutLibrary
     let item: ExerciseItem
+    var isAlternative = false
     var body: some View {
         if let e = library.exercise(item.exerciseId) {
             List {
