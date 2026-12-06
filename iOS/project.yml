@@ -26,8 +26,19 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         NSBluetoothAlwaysUsageDescription: Connect to your chest strap to display and record heart rate during your workout.
         UIRequiresFullScreen: true
+  HomeGymUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: HomeGym
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
 schemes:
   HomeGym:
     build:
       targets:
         HomeGym: all
+    test:
+      targets: [HomeGymUITests]

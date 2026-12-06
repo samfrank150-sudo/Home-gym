@@ -1,0 +1,32 @@
+import XCTest
+
+final class HomeGymUITests: XCTestCase {
+    func testLandscapeSessionAndHistory() {
+        let app = XCUIApplication()
+        app.launch()
+        XCUIDevice.shared.orientation = .landscapeLeft
+        XCTAssertTrue(app.buttons["Start session"].waitForExistence(timeout: 10))
+        capture("Landscape whiteboard")
+        app.buttons["Start session"].tap()
+        XCTAssertTrue(app.buttons["Pause"].exists)
+        app.buttons["Strength"].tap()
+        app.buttons["Run"].tap()
+        XCTAssertTrue(app.buttons["Pause"].exists, "Changing activity must leave the session running")
+        app.buttons["Next block"].tap()
+        XCTAssertTrue(app.staticTexts["Arms + core"].exists)
+        app.buttons["Pause"].tap()
+        XCTAssertTrue(app.buttons["Resume"].exists)
+        capture("Paused second block")
+        app.buttons["Finish"].tap()
+        app.buttons["Finish & save"].tap()
+        app.buttons["History"].tap()
+        XCTAssertTrue(app.buttons["Prepare history CSV"].waitForExistence(timeout: 5))
+        app.buttons["Prepare history CSV"].tap()
+        XCTAssertTrue(app.buttons["Share CSV"].waitForExistence(timeout: 5))
+        capture("Saved session and CSV")
+    }
+    private func capture(_ name: String) {
+        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        attachment.name = name; attachment.lifetime = .keepAlways; add(attachment)
+    }
+}

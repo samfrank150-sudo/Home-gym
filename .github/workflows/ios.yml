@@ -23,6 +23,25 @@ jobs:
       - name: Compile native app without signing
         working-directory: iOS
         run: xcodebuild -project HomeGym.xcodeproj -scheme HomeGym -sdk iphonesimulator -configuration Debug -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - name: Simulator session and history smoke test
+        working-directory: iOS
+        run: |
+          DEVICE_ID=$(xcrun simctl list devices available --json | python3 -c 'import json,sys; d=json.load(sys.stdin); print(next(x["udid"] for k,v in d["devices"].items() if "iOS" in k for x in v if "iPhone" in x["name"]))')
+          xcodebuild -project HomeGym.xcodeproj -scheme HomeGym -destination "platform=iOS Simulator,id=$DEVICE_ID" -derivedDataPath build -resultBundlePath SimulatorResults.xcresult CODE_SIGNING_ALLOWED=NO test
+      - name: Export simulator screenshots
+        if: always()
+        working-directory: iOS
+        run: |
+          if [ -d SimulatorResults.xcresult ]; then
+            xcrun xcresulttool export attachments --path SimulatorResults.xcresult --output-path screenshots
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Simulator-test-results-and-screenshots
+          path: |
+            iOS/SimulatorResults.xcresult
+            iOS/screenshots
       - uses: actions/upload-artifact@v4
         with:
           name: HomeGym-simulator-only-not-installable-on-iPhone
