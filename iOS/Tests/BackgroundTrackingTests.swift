@@ -80,7 +80,8 @@ final class BackgroundTrackingTests: XCTestCase {
         XCTAssertEqual(t.session?.activitySeconds["Run"], 30)
         XCTAssertEqual(t.session?.highSeconds, 0)
         XCTAssertEqual(t.session?.heartSamples?.count ?? 0, 0)
-        let expected = (100.0 * 6 + 30 * 8) * 3.5 * 75 / 200 / 60
+        let metSeconds: Double = 100 * 6 + 30 * 8
+        let expected: Double = metSeconds * (3.5 * 75 / 200 / 60)
         XCTAssertEqual(try XCTUnwrap(t.session).estimatedCalories, expected, accuracy: 0.0001)
     }
     func testCheckpointRestoresBoardSessionSamplesAndNeverFillsLongHRGap() throws {

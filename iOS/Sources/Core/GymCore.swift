@@ -77,7 +77,7 @@ public struct BoardClock: Codable {
     public var elapsed: Double = 0
     public private(set) var started = false
     public private(set) var running = false
-    public let blockSeconds: Double = 900
+    public var blockSeconds: Double { 900 }
     public init() {}
     public mutating func start() { started = true; running = true }
     public mutating func pause() { running = false }
