@@ -21,6 +21,7 @@ final class GymModel: ObservableObject {
     private var timer: AnyCancellable?
     private var player: AVAudioPlayer?
     private var saveElapsed = 0.0
+    private var recoveryBlocked = false
     private let defaults = UserDefaults.standard
     private let directory: URL
     private var historyURL: URL { directory.appendingPathComponent("history.json") }
@@ -99,6 +100,7 @@ final class GymModel: ObservableObject {
         try installLibrary(previous)
     }
     func startPause() {
+        guard !recoveryBlocked else { notice = "Saved session could not be recovered. Its checkpoint is preserved; restart the app after unlocking the phone."; return }
         if running { pause(); return }
         let now = Date()
         if session == nil {
@@ -167,7 +169,7 @@ final class GymModel: ObservableObject {
                 try FileManager.default.removeItem(at: recoveryURL)
                 notice = "Older interrupted session recovered in History."
             }
-        } catch { notice = "Session recovery failed; existing checkpoint kept. \(error.localizedDescription)" }
+        } catch { recoveryBlocked = true; notice = "Session recovery failed; existing checkpoint kept. \(error.localizedDescription)" }
     }
     func finish() {
         pause(); guard let value = session else { return }

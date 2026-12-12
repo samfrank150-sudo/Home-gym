@@ -21,6 +21,9 @@ jobs:
       - name: Compile for a real iPhone without signing
         working-directory: iOS
         run: xcodebuild -project HomeGym.xcodeproj -scheme HomeGym -sdk iphoneos -destination 'generic/platform=iOS' -configuration Release -derivedDataPath device-build CODE_SIGNING_ALLOWED=NO build
+      - name: Verify packaged background capability
+        working-directory: iOS
+        run: python3 ../library/check_background.py device-build/Build/Products/Release-iphoneos/HomeGym.app/Info.plist
       - name: Package IPA for user-controlled personal signing
         working-directory: iOS
         run: |

@@ -26,6 +26,9 @@ jobs:
       - name: Compile native app without signing
         working-directory: iOS
         run: xcodebuild -project HomeGym.xcodeproj -scheme HomeGym -sdk iphonesimulator -configuration Debug -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - name: Verify packaged background capability
+        working-directory: iOS
+        run: python3 ../library/check_background.py build/Build/Products/Debug-iphonesimulator/HomeGym.app/Info.plist
       - name: Simulator session and history smoke test
         working-directory: iOS
         run: |
