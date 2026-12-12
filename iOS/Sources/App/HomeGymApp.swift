@@ -14,6 +14,7 @@ final class GymAppDelegate: NSObject, UIApplicationDelegate {
     @Environment(\.scenePhase) private var phase
     var body: some Scene {
         WindowGroup { GymView(gym: gym).preferredColorScheme(.light)
+            .onAppear { if phase == .active { gym.foreground() } }
             .onChange(of: phase) {
                 if $0 == .background { gym.background() }
                 else if $0 == .active { gym.foreground() }
