@@ -45,7 +45,7 @@ final class GymModel: ObservableObject {
             }
             if FileManager.default.fileExists(atPath: historyURL.path) { history = try JSONDecoder().decode([Session].self, from: Data(contentsOf: historyURL)) }
 
-        } catch { notice = "History could not be loaded: \(error.localizedDescription). Existing files were kept." }
+        } catch { recoveryBlocked = true; notice = "History could not be loaded: \(error.localizedDescription). Existing files were kept." }
         if FileManager.default.fileExists(atPath: libraryURL.path) {
             do { let saved = try WorkoutLibrary.decode(Data(contentsOf: libraryURL)); library = saved; workout = saved.workouts[0] }
             catch { notice = "Saved library could not be read. Showing the bundled library; saved file was kept. \(error.localizedDescription)" }
@@ -147,6 +147,7 @@ final class GymModel: ObservableObject {
         tracker.skip(at: Date(), workout: workout); chime(); checkpoint()
     }
     private func restoreCheckpoint() {
+        guard !recoveryBlocked else { return }
         guard FileManager.default.fileExists(atPath: recoveryURL.path) else { return }
         do {
             let data = try Data(contentsOf: recoveryURL)

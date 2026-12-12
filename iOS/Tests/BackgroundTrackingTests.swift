@@ -113,6 +113,20 @@ final class BackgroundTrackingTests: XCTestCase {
         XCTAssertEqual(t.session?.elapsed, 20)
         XCTAssertEqual(t.session?.measuredSeconds, 0)
     }
+    func testPausedCheckpointDoesNotCountTimeWhileAppWasAbsent() throws {
+        let w = try workout(); var t = tracker(w)
+        t.toggleStrength(at: at(0), workout: w)
+        t.pause(at: at(30), workout: w)
+        var restored = try JSONDecoder().decode(WorkoutCheckpoint.self, from: JSONEncoder().encode(WorkoutCheckpoint(t))).tracker
+        restored.restore(at: at(900), workout: w, background: false)
+        XCTAssertFalse(restored.running)
+        XCTAssertEqual(restored.session?.elapsed, 30)
+        XCTAssertEqual(restored.board.elapsed, 30)
+        restored.resume(at: at(900))
+        restored.advance(to: at(910), workout: w)
+        XCTAssertEqual(restored.session?.elapsed, 40)
+        XCTAssertEqual(restored.board.elapsed, 40)
+    }
     func testLegacyHistoryAndCSVRemainReadable() throws {
         let old = Session(workout: "Legacy", zones: Zones(), weightKG: 75)
         let decoded = try JSONDecoder().decode(Session.self, from: JSONEncoder().encode(old))
