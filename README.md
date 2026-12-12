@@ -2,6 +2,8 @@
 
 ## Native iPhone prototype
 
+Version 0.5 adds background Core Bluetooth recording, timestamp-driven workout accounting, restorable in-progress sessions and timestamped HR observation export. See the [architecture audit, limits, build results and required device test](BACKGROUND-TRACKING.md). Device background recording is not verified until the Peloton/locked-phone acceptance test passes.
+
 Version 0.4.1 gives landscape its own compact TV layout: all four exercise rows fit together without scrolling, with names, reps and resistance visible. Heart rate and session metrics sit in a narrower sidebar; separate strength/session controls share the bottom bar. Exercise pictures and full technique cues remain one tap away. Timer separation from version 0.4 is included. See [landscape layout notes](LANDSCAPE-UPDATE.md).
 
 Version 0.4 separates the strength board controls from continuous session tracking. Start the session for Bike/Run/Strength, then explicitly Start strength when ready. Pause strength keeps the session running; switching to Bike/Run pauses strength and requires an explicit resume. See [timer fix notes](TIMER-UPDATE.md).
@@ -20,7 +22,7 @@ On a Mac with Xcode and XcodeGen: `cd iOS && xcodegen generate`, then open `Home
 
 Native features: whiteboard with black Chalkboard SE lettering; 30-minute upper/lower, 60-minute full-body and optional 15-minute core workouts, all with separate four-minute warm-ups; independent continuous session tracking across strength/run/bike; pause/resume; transition chime; adjustable zones/max HR; default zones 95–114 gray, 115–133 blue, 134–158 green, 159–173 orange, 174+ red, max 189; one Zone Point per accumulated minute at 159+; activity MET calorie estimates; local summary/history and Share CSV.
 
-HR samples expire after five seconds. Invalid readings, poor skin contact and disconnected time earn no points. Below-gray HR and missing HR are separate in summaries. Zone/weight settings are frozen per session. Switching activity does not reset either clock. Skipping a block changes only the board. After all blocks, session tracking continues until Finish. Pause strength stops only the board. Pause session stops all tracking; leaving the foreground pauses the session automatically. Starting a session never starts the strength board. Interrupted sessions recover into History from the last five-second checkpoint, without counting time while closed.
+HR samples expire after five seconds. Invalid readings, poor skin contact and disconnected time earn no points. Below-gray HR and missing HR are separate in summaries. Zone/weight settings are frozen per session. Switching activity does not reset either clock. Skipping a block changes only the board. After all blocks, session tracking continues until Finish. Pause strength stops only the board. Pause session stops all tracking. Switching apps or locking the phone keeps an active session running through timestamp-based accounting and background Bluetooth events. Starting a session never starts the strength board. New in-progress sessions restore their clock/board/activity state; old summary-only checkpoints recover into History. HR gaps are never filled with assumed data.
 
 No analytics, remote account, HealthKit access, backend, subscription, or paid build service is configured. History is stored only in the app's iPhone storage; export before uninstalling.
 

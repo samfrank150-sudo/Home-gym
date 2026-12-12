@@ -2,9 +2,11 @@
 
 ## Status
 
+Version 0.5 background implementation and its current results/limitations are documented in [BACKGROUND-TRACKING.md](../BACKGROUND-TRACKING.md). The installed version 0.4.1 did not support background tracking.
+
 - Native source implementation is supplied. Windows has no installed Swift/Xcode toolchain in this task.
 - The macOS GitHub workflow runs actual Swift core tests and an unsigned iOS simulator build when pushed. Its result must be inspected; merely providing a workflow is not a passing check.
-- No real Bluetooth chest strap, physical iPhone installation, AirPlay TV session, or audio routing has been tested by the author. A simulator build cannot verify any of these.
+- Earlier installation completion was witnessed in Sideloadly, and the user reported live strap HR and successful mirroring. Background HR delivery, phone locking, restoration and Peloton interoperability in version 0.5 still require physical acceptance testing. A simulator cannot verify these.
 - No developer account, signed device binary, TestFlight release, paid cloud build account, or App Store submission has been created.
 
 ## Automated coverage
@@ -29,7 +31,7 @@
 - Complete all 45 minutes of the sample board: tracking continues until Finish, with board complete message.
 - Rotate on the smallest target iPhone. Verify exercise text scrolls, controls are reachable, numeric fields can be edited and portrait layout remains usable. Test large accessibility text.
 - Mirror to the actual TV using Control Center, return to the app and Resume if needed. Verify landscape, margins, readability, chime output, and a full transition. No computer should be in the gym.
-- Lock phone or leave foreground: explicit pause; return and Resume. The prototype does not promise background BLE/audio/session tracking.
+- Lock the phone or switch to Peloton: the session must remain running. Finish and inspect actual timestamped background HR observations and coverage, not just elapsed time. Follow the detailed background acceptance test in BACKGROUND-TRACKING.md.
 
 ## History and export
 
@@ -40,4 +42,4 @@
 
 ## Intentional prototype limits
 
-Three sample workouts only; no custom library editor, HealthKit integration, live pace/distance, external display-only scene, background workout mode, or automatic strap reconnect. Calories are fixed-MET gross estimates using user weight; default weight 75 kg is a placeholder to change. Zone Points stay fixed at 159+ even if the colored zone starts are edited. Screen layout, timing accuracy, chime and disconnect behavior remain subject to physical-device acceptance checks.
+Bundled six-week library with validated JSON import/export; no custom graphical library editor, HealthKit integration, live pace/distance or external display-only scene. Background Bluetooth mode and automatic reconnect/restoration are implemented but require physical verification. Calories are fixed-MET gross estimates using user weight; default weight 75 kg is a placeholder to change. Zone Points stay fixed at 159+ even if the colored zone starts are edited. Screen layout, timing accuracy, chime and disconnect behavior remain subject to physical-device acceptance checks.

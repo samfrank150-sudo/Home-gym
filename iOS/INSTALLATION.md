@@ -4,7 +4,7 @@ Prepared December 6, 2026. No Apple developer membership is assumed. No payment 
 
 | Route | Cost | Requirements / blocker |
 | --- | --- | --- |
-| Windows personal signing | No paid Apple membership; third-party tool required | GitHub's Mac runner builds the device IPA. Sideloadly on Windows signs/installs it using your free Apple Account. Seven-day renewal and device trust/Developer Mode apply. This route is documented by the tool vendor but **not verified on your phone**. |
+| Windows personal signing | No paid Apple membership; third-party tool required | GitHub's Mac runner builds the device IPA. Sideloadly on Windows signs/installs it using your free Apple Account. Seven-day renewal and device trust/Developer Mode apply. This route was used successfully for the earlier app installation; version 0.5 background behavior still requires device testing. |
 | Free personal iPhone testing | $0 Apple membership fee | Access to a Mac with compatible Xcode, an Apple Account, iPhone trust/Developer Mode and automatic signing. Free provisioning expires after 7 days; rebuild/reinstall periodically. Windows alone cannot provide this Xcode route. |
 | TestFlight | Apple Developer Program: US $99 per year (local pricing/tax may differ) | Developer enrollment, signed iOS builds using Mac/Xcode or a suitable cloud Mac service, App Store Connect setup. TestFlight builds expire after 90 days; external testing may require beta review. No signed build or invitation exists yet. |
 | Paid cloud Mac/build provider | Provider-dependent, not selected or purchased | Does not remove Apple signing/enrollment requirements for TestFlight. Needs a concrete quote and approval before use. |
@@ -32,7 +32,7 @@ The generated project and Info.plist are intentionally ignored; project.yml is t
 
 ## TV use without a computer in the room
 
-Install the native app once using the chosen route. In the gym, only the iPhone, BLE strap and AirPlay-compatible TV/Apple TV are needed. Join the same Wi-Fi, open Control Center → Screen Mirroring, select TV, turn off Portrait Orientation Lock, return to Home Gym and rotate into landscape. Mirroring shows the whole screen, including controls. The app keeps the screen awake during a running session. Opening Control Center or otherwise leaving active foreground can pause the session: return and Resume. This is deliberate; background tracking is not implemented.
+Install the native app once using the chosen route. In the gym, only the iPhone, BLE strap and AirPlay-compatible TV/Apple TV are needed. Join the same Wi-Fi, open Control Center → Screen Mirroring, select TV, turn off Portrait Orientation Lock, return to Home Gym and rotate into landscape. Mirroring shows the whole screen, including controls. The app keeps the screen awake during a running session. Version 0.5 keeps active session accounting and Bluetooth recording enabled when switching apps or locking the phone. It still requires the documented physical background acceptance test; missing HR intervals are reported rather than assumed.
 
 TV aspect ratio may leave borders. Chime volume/routing, network latency and rotation must be checked on the actual equipment. The Apple TV streaming app alone does not establish AirPlay receiver support. No TV purchase is proposed.
 
