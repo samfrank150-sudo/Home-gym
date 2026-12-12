@@ -16,8 +16,8 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.samfrank.homegym.prototype
-        MARKETING_VERSION: '0.4.1'
-        CURRENT_PROJECT_VERSION: '5'
+        MARKETING_VERSION: '0.5.0'
+        CURRENT_PROJECT_VERSION: '6'
     info:
       path: Info.plist
       properties:
@@ -26,6 +26,7 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         NSBluetoothAlwaysUsageDescription: Connect to your chest strap to display and record heart rate during your workout.
         UIRequiresFullScreen: true
+        UIBackgroundModes: [bluetooth-central]
   HomeGymUITests:
     type: bundle.ui-testing
     platform: iOS

@@ -1,12 +1,23 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
+final class GymAppDelegate: NSObject, UIApplicationDelegate {
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        // Recreate the central during a Bluetooth restoration launch, before any scene is shown.
+        _ = GymModel.shared
+        return true
+    }
+}
 @main struct HomeGymApp: App {
-    @StateObject private var gym = GymModel()
+    @UIApplicationDelegateAdaptor(GymAppDelegate.self) private var appDelegate
+    @StateObject private var gym = GymModel.shared
     @Environment(\.scenePhase) private var phase
     var body: some Scene {
         WindowGroup { GymView(gym: gym).preferredColorScheme(.light)
-            .onChange(of: phase) { if $0 != .active { gym.background() } }
+            .onChange(of: phase) {
+                if $0 == .background { gym.background() }
+                else if $0 == .active { gym.foreground() }
+            }
         }
     }
 }
@@ -192,7 +203,7 @@ struct GymView: View {
         }
     }
     private func metric(_ label: String, _ value: String) -> some View {
-        VStack(spacing: 3) { Text(label).font(.system(size: 10, weight: .semibold)); Text(value).font(.system(size: 20, weight: .semibold, design: .rounded)).minimumScaleFactor(0.5).lineLimit(1) }.frame(maxWidth: .infinity)
+        VStack(spacing: 3) { Text(label).font(.system(size: 10, weight: .semibold)); Text(value).accessibilityIdentifier(label == "SESSION" ? "session-elapsed" : "metric-\(label)").font(.system(size: 20, weight: .semibold, design: .rounded)).minimumScaleFactor(0.5).lineLimit(1) }.frame(maxWidth: .infinity)
     }
     private func controls(wide: Bool) -> some View {
         HStack(spacing: 10) {
@@ -316,6 +327,8 @@ struct HistoryView: View {
 }
 struct SessionDetail: View {
     let session: Session
+    @State private var samplesURL: URL?
+    @State private var exportError: String?
     var body: some View {
         List {
             Section("Session summary") {
@@ -332,6 +345,22 @@ struct SessionDetail: View {
             Section("Activity time") {
                 ForEach(Activity.allCases, id: \.self) { a in LabeledContent(a.rawValue, value: clock(session.activitySeconds[a.rawValue, default: 0])) }
             }
+            Section("Background recording") {
+                LabeledContent("Time outside Home Gym", value: clock(session.backgroundElapsedSeconds ?? 0))
+                LabeledContent("HR coverage outside Home Gym", value: clock(session.backgroundMeasuredSeconds ?? 0))
+                LabeledContent("Saved HR observations", value: String(session.heartSamples?.count ?? 0))
+                LabeledContent("Background HR observations", value: String(session.heartSamples?.filter { $0.background && $0.bpm != nil }.count ?? 0))
+                Text("Observations use Bluetooth receipt timestamps. Missing readings never earn points. A connected strap does not by itself prove data coverage.").font(.caption)
+                Button("Prepare HR samples CSV") {
+                    do {
+                        let url = FileManager.default.temporaryDirectory.appendingPathComponent("home-gym-hr-\(session.id.uuidString).csv")
+                        try HeartSamplesCSV.export(session).write(to: url, atomically: true, encoding: .utf8)
+                        samplesURL = url
+                    } catch { exportError = error.localizedDescription }
+                }.disabled(session.heartSamples == nil)
+                if let samplesURL { ShareLink("Share HR samples CSV", item: samplesURL) }
+                if let exportError { Text(exportError) }
+            }
             Section("Time in each zone") {
                 LabeledContent("Below \(session.zones.starts[0])", value: clock(session.belowZoneSeconds))
                 ForEach(0..<5, id: \.self) { i in
@@ -347,7 +376,7 @@ struct AirPlayHelp: View {
             Text("1. Connect the iPhone and AirPlay-compatible TV or Apple TV to the same Wi-Fi network.")
             Text("2. Open Control Center → Screen Mirroring → choose your TV. Enter its code if asked.")
             Text("3. Turn off Portrait Orientation Lock, return here and rotate the phone sideways.")
-            Text("Keep this app visible. An active session keeps the screen awake. Leaving the app pauses tracking; resume when you return. No computer is needed in the gym.")
+            Text("An active session continues when you switch apps or lock the phone. Keep Home Gym visible to show its whiteboard on the TV. Bluetooth data gaps are reported, not filled with assumed heart rate.")
             Text("This mirrors the entire iPhone screen, including menus. Chime routing and TV layout need testing on your equipment. If mirroring fails, check the TV supports AirPlay, not just the Apple TV streaming app.")
         }.navigationTitle("Show on your TV")
     }

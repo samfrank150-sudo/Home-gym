@@ -43,6 +43,14 @@ final class HomeGymUITests: XCTestCase {
         RunLoop.current.run(until: Date().addingTimeInterval(3))
         XCTAssertEqual(app.staticTexts["strength-countdown"].label, "04:00")
         capture("Bike session with strength waiting")
+        let beforeBackground = seconds(app.staticTexts["session-elapsed"].label)
+        XCUIDevice.shared.press(.home)
+        RunLoop.current.run(until: Date().addingTimeInterval(6))
+        app.activate()
+        XCTAssertTrue(app.buttons["Pause session"].waitForExistence(timeout: 10), "Backgrounding must not pause the session")
+        XCTAssertGreaterThanOrEqual(seconds(app.staticTexts["session-elapsed"].label), beforeBackground + 5)
+        XCTAssertEqual(app.staticTexts["strength-countdown"].label, "04:00")
+        capture("Session continues after Home screen")
         app.buttons["Start strength"].tap()
         XCTAssertTrue(app.buttons["Pause strength"].exists)
         app.buttons["Next block"].tap()
@@ -73,6 +81,9 @@ final class HomeGymUITests: XCTestCase {
         app.buttons["Prepare history CSV"].tap()
         XCTAssertTrue(app.buttons["Share CSV"].waitForExistence(timeout: 5))
         capture("Saved session and CSV")
+    }
+    private func seconds(_ label: String) -> Int {
+        label.split(separator: ":").reduce(0) { $0 * 60 + (Int($1) ?? 0) }
     }
     private func capture(_ name: String) {
         let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
